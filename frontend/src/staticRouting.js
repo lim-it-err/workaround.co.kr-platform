@@ -8,6 +8,7 @@ const LIVE_PAGE_PATHS = {
   writingStudio: '/studio',
   voyage: '/voyage',
   pantry: '/pantry',
+  daily5: '/daily5',
   ets2: '/ets2',
   ets2Dev: '/ets2/dev',
   work: '/work',

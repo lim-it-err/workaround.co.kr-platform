@@ -60,7 +60,7 @@ const VIEWPORTS = [
 const EXPECTED_ROWS = [
   ['기록선', '여행', '운행'],
   ['배움선', 'Advisor', '운행'],
-  ['배움선', '일일 5지', '개통 준비'],
+  ['배움선', '일일 5지', '운행'],
   ['놀이선', '격납고', '운행'],
   ['놀이선', '유로트럭', '샘플'],
   ['생활선', '자취 밥상', '운행'],
@@ -171,7 +171,7 @@ for (const viewport of VIEWPORTS) {
       assert.doesNotMatch(logText, /workaround \d/, '버전이 없을 때 버전 문자열이 없어야 한다')
     }
     assert.match(logText, /기록선 여행 \.+ \[ 운행 \]/)
-    assert.match(logText, /일일 5지 \.+ \[ 준비 \]/)
+    assert.match(logText, /일일 5지 \.+ \[ 운행 \]/)
     assert.match(logText, /유로트럭 \.+ \[ 샘플 \]/)
     assert.match(logText, /운영 노트 \.+ \[ 공개 \]/)
     assert.match(logText, /환승 홀에 도착했습니다\./)
@@ -253,17 +253,11 @@ for (const viewport of VIEWPORTS) {
     await noOverflow(page)
     await assertNoEnglishSignage(page)
 
-    const home = page.url()
-    await page.locator('.hall-row').filter({ hasText: '일일 5지' }).click()
-    const toast = page.locator('.junction-access-toast')
-    await toast.waitFor()
-    assert.match(await toast.textContent(), /일일 5지 · 개통 준비 중/)
-    assert.equal(page.url(), home, '개통 준비 행은 이동하지 않는다')
-    await page.waitForTimeout(2700)
-    assert.equal(await page.locator('.junction-access-toast').count(), 0, '안내는 2.5초 뒤 사라진다')
+    assert.equal(await page.locator('.hall-row .t-warn, .hall-row.is-planned').count(), 0, '개통 준비 행은 더 이상 없다(TKT-255)')
 
     const targets = [
       ['여행', /\/voyage$/, '여행 노선'],
+      ['일일 5지', /\/daily5$/, '일일 5지'],
       ['격납고', /\/sim$/, '미스터리 트레인'],
       ['유로트럭', /\/ets2$/, '유로트럭 관제'],
       ['자취 밥상', /\/pantry$/, '자취 밥상'],
@@ -400,11 +394,13 @@ test('노선도: 1440 에서 안내판 위에 보이고 역 7+허브 1·역 클�
   await page.locator('[data-hall-row="work"]').focus()
   assert.equal(await map.locator('[data-map-station="work"]').evaluate(el => el.classList.contains('is-active')), true, '행 포커스 → 역 강조')
 
-  // planned 역은 이동 없음
-  const home = page.url()
+  // 일일 5지 역(TKT-255 개통) → 일일 5지 화면. 이동 불가 역은 이제 없다.
+  assert.equal(await map.locator('.station.is-planned').count(), 0, '개통 준비 역 없음')
   await map.locator('[data-map-station="daily5"]').click()
-  await page.locator('.junction-access-toast').waitFor()
-  assert.equal(page.url(), home)
+  await page.locator('.station-topbar h2', { hasText: '일일 5지' }).waitFor()
+  assert.match(new URL(page.url()).pathname, /\/daily5$/)
+  await page.getByRole('button', { name: '환승 홀', exact: true }).click()
+  await map.waitFor()
   // 여행 역 클릭 → 여행 화면
   await map.locator('[data-map-station="voyage"]').click()
   await page.locator('.station-topbar h2', { hasText: '여행 노선' }).waitFor()
