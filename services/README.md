@@ -22,7 +22,6 @@
 
 - `elevator-service`: `v0.3.0` 시뮬레이터용 서비스 후보
 - `sample-spring-service`: 플랫폼 계약 예시 서비스
-- `sample-python-service`: 레거시/보조 예시 서비스
 - `public-site`: `workaround.co.kr` 공개 소개 페이지용 정적 서비스
 
 `public-site` 는 내부 통합 프리뷰용 `frontend/` 와 역할을 분리해 운영한다.

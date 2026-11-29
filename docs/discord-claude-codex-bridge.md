@@ -359,9 +359,9 @@ mode: local project (worktree 선호)
 5. 권장 브랜치명(codex/tkt-XXX-...)으로 새 브랜치를 판다. main 에서 직접 작업하지 않는다.
 6. 티켓의 '작업 내용' 순서대로 구현한다. 범위를 임의로 넓히지 않는다. 애매하면 Notes 에 질문을 남기고 최소 범위만 구현한다.
 7. 검증을 실행한다.
-   - 프런트: powershell -ExecutionPolicy Bypass -File tools/run-frontend-build.ps1
-   - 게이트웨이: powershell -ExecutionPolicy Bypass -File tools/run-gateway-tests.ps1
-   - 문서 인코딩: powershell -ExecutionPolicy Bypass -File tools/check-docs-encoding.ps1
+   - 프런트: npm --prefix frontend run build
+   - 게이트웨이: cd gateway && mvn -B test
+   - 문서 인코딩: node tools/check-docs-encoding.mjs
    실행하지 못한 검증은 이유와 함께 티켓에 남긴다.
 8. 티켓에 브랜치명, 구현 요약, 테스트 결과, 미검증 항목, PR 준비 메모를 적는다.
 9. 티켓을 need_review 로 옮기고 board.md 를 갱신한다.

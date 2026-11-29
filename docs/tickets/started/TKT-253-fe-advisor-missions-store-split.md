@@ -2,7 +2,7 @@
 
 # TKT-253 `[FE]` Advisor 미션 store(1,663줄) 나누기
 
-- 상태: backlog · **P2 · v0.9.7** · 담당: dev 서브에이전트(Sonnet). 선행: TKT-248(로컬 5173 과 advisor playwright 포트 공유 — 248 끝난 뒤 착수).
+- 상태: started · **P2 · v0.9.7** · 담당: dev 서브에이전트(Sonnet). 선행: TKT-248(로컬 5173 과 advisor playwright 포트 공유 — 248 끝난 뒤 착수).
 - 근거: PO 「종합적으로 리팩토링까지」. `services/advisor/frontend/src/modules/missions/store/missions.js` 에 백엔드 클라이언트(38–122)·하루 루틴 엔진(127–557, 순수)·불러오기/마이그레이션/저장(559–760)·원격 동기화(766–1015)·`useMissions`(1050–1648)·`mockChatReply`(1650) 가 한 파일. `STORAGE_KEY 'advisor.learner.v1'` 이 `store/learnerIdentity.js:3` 과 중복.
 
 ## scope

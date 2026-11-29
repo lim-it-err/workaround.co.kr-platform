@@ -37,7 +37,7 @@
 
 ## 완료 기준
 
-- `tools/run-frontend-build.ps1` 빌드가 통과한다.
+- `npm --prefix frontend run build` 빌드가 통과한다.
 - elevator/taxi/work/runtime 상단이 StationHeader(각 노선색 band + code)이고, 본체 통계/패널/car-row/slider/chip 이 시안 A 스킨으로 통일된다.
 - simhub 헤더가 노선색 없는 중립 톤이고, 본체가 Elevator(E)·Taxi(T) LineCard 2장으로 구성된다.
 - Work Manager 에서 preview(점선/약한 노랑)/locked(주황·황색 경고, 빨강 아님)/live(선명 초록·파랑)가 시각 구분되고, 드래그 가능 구간(Backlog→Ready)과 시스템 소유 구간(Ready→Started)이 구분된다.
@@ -76,7 +76,7 @@
 - Work preview/locked/live 및 드래그/시스템 소유 구분 요약
 - simhub 중립화 + LineCard 요약
 - 도메인 회귀 없음 확인
-- 검증 결과(run-frontend-build)
+- 검증 결과(frontend build)
 
 ## 검토 메모
 
