@@ -101,9 +101,11 @@ class WorkManagerMarkdownCharacterizationTest {
 
     assertThat(board).containsEntry("source", "fallback").containsEntry("reason", "board.md not found");
     List<Map<String, Object>> columns = list(board.get("columns"));
-    assertThat(list(columns.get(1).get("tickets"))).extracting(t -> t.get("id")).containsExactly("TKT-018");
-    assertThat(list(columns.get(2).get("tickets"))).extracting(t -> t.get("id"))
-        .containsExactly("TKT-032", "TKT-033", "TKT-031", "TKT-034", "TKT-011");
+    assertThat(columns).hasSize(4);
+    assertThat(columns).extracting(c -> c.get("status")).containsExactly("backlog", "started", "need_review", "finished");
+    for (Map<String, Object> column : columns) {
+      assertThat(list(column.get("tickets"))).isEmpty();
+    }
     assertThat(map(board.get("actions"))).containsEntry("movePreviewOnly", true)
         .containsEntry("commandBridgeReady", false);
   }
