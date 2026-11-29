@@ -29,6 +29,7 @@ const LIVE_PAGES = [
   'writingStudio',
   'voyage',
   'pantry',
+  'daily5',
   'ets2',
   'ets2Dev',
   'work',
@@ -46,6 +47,7 @@ const TOPBAR_LINES = {
   writingStudio: ['line-b', 'B'],
   voyage: ['line-v', 'V'],
   pantry: ['line-p', 'P'],
+  daily5: ['line-d', 'D'],
   ets2: ['line-s', 'S'],
   ets2Dev: ['line-s', 'S'],
   work: ['line-w', 'W'],
@@ -61,6 +63,7 @@ const PAGE_TITLES = {
   writingStudio: '초안·미리보기·발행',
   voyage: '여행 노선',
   pantry: '자취 밥상',
+  daily5: '일일 5지',
   ets2: '유로트럭 관제',
   ets2Dev: '유로트럭 개발자',
   work: '운영 노트'

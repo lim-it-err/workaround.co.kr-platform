@@ -4323,3 +4323,299 @@ button.station-prev:hover {
     padding-bottom: 14px;
   }
 }
+
+/* TKT-255 — 일일 5지(배움선 line-d). 칩 행·카드 톤은 자취 밥상과 같은 문법. */
+.daily5-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  max-width: 760px;
+  margin-inline: auto;
+  padding-bottom: 28px;
+  overflow-x: clip;
+}
+
+.daily5-topics {
+  min-width: 0;
+  padding: 2px 0 12px;
+  overflow: hidden;
+}
+
+.daily5-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.daily5-chips:focus-within {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.daily5-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.daily5-chip,
+.daily5-btn {
+  min-height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.daily5-chip {
+  flex: none;
+  padding: 0 15px;
+}
+
+.daily5-chip.active {
+  border-color: var(--line-d);
+  background: color-mix(in srgb, var(--line-d) 16%, transparent);
+  color: var(--line-d-text);
+}
+
+.daily5-btn {
+  padding: 0 18px;
+}
+
+.daily5-btn:hover,
+.daily5-btn:focus-visible {
+  border-color: var(--line-d);
+  color: var(--line-d-text);
+}
+
+.daily5-btn-main {
+  border-color: var(--line-d);
+  background: color-mix(in srgb, var(--line-d) 16%, transparent);
+  color: var(--line-d-text);
+}
+
+.daily5-card {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  padding: clamp(14px, 3vw, 24px) 0 6px 18px;
+  border-left: 3px solid var(--line-d);
+}
+
+.daily5-kicker,
+.daily5-question,
+.daily5-quip {
+  margin: 0;
+}
+
+.daily5-kicker {
+  color: var(--line-d-text);
+  font-size: 0.76rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+.daily5-question {
+  margin-top: 4px;
+  font-size: clamp(1.3rem, 4.6vw, 1.9rem);
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  outline: none;
+}
+
+.daily5-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.daily5-choice {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel-soft);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.daily5-choice:hover:not([aria-disabled='true']),
+.daily5-choice:focus-visible {
+  border-color: var(--line-d);
+}
+
+.daily5-choice[aria-disabled='true'] {
+  cursor: default;
+}
+
+.daily5-choice-key {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.daily5-choice-text {
+  min-width: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.daily5-choice-note {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.daily5-choice.is-correct {
+  border-color: var(--line-d);
+  background: color-mix(in srgb, var(--line-d) 16%, transparent);
+}
+
+.daily5-choice.is-correct .daily5-choice-note,
+.daily5-choice.is-correct .daily5-choice-key {
+  border-color: var(--line-d);
+  color: var(--line-d-text);
+}
+
+.daily5-choice.is-wrong {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+}
+
+.daily5-choice.is-wrong .daily5-choice-note,
+.daily5-choice.is-wrong .daily5-choice-key {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.daily5-choice.is-rest {
+  opacity: 0.6;
+}
+
+.daily5-after {
+  min-height: 0;
+}
+
+.daily5-quip {
+  margin-top: 14px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.daily5-more {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--line);
+  color: var(--text-2);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.daily5-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.daily5-score {
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+}
+
+.daily5-list {
+  display: grid;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.daily5-list li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.daily5-mark {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 850;
+}
+
+.daily5-list .is-ok .daily5-mark {
+  color: var(--line-d-text);
+}
+
+.daily5-list .is-miss .daily5-mark {
+  color: var(--danger);
+}
+
+.daily5-list-q {
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+@media (min-width: 720px) {
+  .daily5-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .daily5-card {
+    padding-left: 14px;
+  }
+}
+
+/* TKT-255 — 768px 이상에서는 주제 칩 21개가 모두 보이게 줄바꿈(가로 스크롤 없음). */
+@media (min-width: 768px) {
+  .daily5-chips {
+    flex-wrap: wrap;
+    height: auto;
+    overflow-x: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}

@@ -116,7 +116,7 @@ for (const scenario of [
   test(`${scenario.width}px: 안내판 행 8개·노선도 없음·40px 대상·글자 대비·넘침 0`, async t => {
     const page = await setup(t, scenario)
 
-    // TKT-221: 큰 역 6 + 개통 준비 1 = 7행. 블로그 행은 안내판에서 뺐다(흐린 행 없음).
+    // TKT-221: 역 7행(개통 준비 행 없음, TKT-255). 블로그 행은 안내판에서 뺐다(흐린 행 없음).
     assert.equal(await page.locator('.hall-row').count(), 7)
     assert.equal(await page.locator('.hall-row:is(a, button)').count(), 7)
     assert.equal(await page.locator('.hall-row.is-dim').count(), 0)
@@ -145,35 +145,15 @@ for (const scenario of [
     }
   })
 
-  test(`${scenario.width}px: 이동 불가 행은 주소를 바꾸지 않고 안내만 한 번, 2.5초 뒤 사라진다`, async t => {
+  test(`${scenario.width}px: 일일 5지 행은 개통돼 안내 없이 일일 5지 화면으로 간다 (TKT-255)`, async t => {
     const page = await setup(t, scenario)
-    const initialUrl = page.url()
     const row = page.locator('.hall-row').filter({ hasText: '일일 5지' })
-    const rowBox = await row.boundingBox()
+    assert.equal((await row.boundingBox()).height >= 40, true)
+    assert.match(await row.textContent(), /운행/)
     await row.click()
-
-    const toast = page.locator('.junction-access-toast')
-    await toast.waitFor()
-    assert.equal(await toast.getAttribute('role'), 'status')
-    assert.equal(await toast.getAttribute('aria-live'), 'polite')
-    assert.equal(await toast.textContent(), '일일 5지 · 개통 준비 중')
-    assert.equal(page.url(), initialUrl, '개통 준비 행은 주소를 바꾸면 안 된다')
-    assert.equal(await page.locator('.junction-access-toast').count(), 1)
-    const toastBox = await toast.boundingBox()
-    if (scenario.width < 900) {
-      assert.ok(scenario.height - (toastBox.y + toastBox.height) <= 24, '모바일 토스트는 화면 하단에 고정돼야 한다')
-    } else {
-      assert.ok(toastBox.x >= 0 && toastBox.x + toastBox.width <= scenario.width, '데스크톱 토스트는 화면 안에 있어야 한다')
-    }
-
-    // 키보드로도 같다: 포커스 + Space.
-    await row.focus()
-    await row.press('Space')
-    assert.equal(await page.locator('.junction-access-toast').count(), 1, '연속 입력에도 토스트는 하나여야 한다')
-    assert.equal(page.url(), initialUrl)
-    assert.ok(rowBox.height >= 40)
-
-    await page.waitForTimeout(2600)
-    assert.equal(await page.locator('.junction-access-toast').count(), 0, '토스트는 2.5초 뒤 제거돼야 한다')
+    await page.locator('.station-topbar h2', { hasText: '일일 5지' }).waitFor()
+    assert.match(new URL(page.url()).pathname, /\/daily5$/)
+    assert.equal(await page.locator('.junction-access-toast').count(), 0, '안내 토스트는 뜨지 않는다')
+    assert.equal(await page.locator('.daily5-page').count(), 1)
   })
 }

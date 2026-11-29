@@ -159,10 +159,10 @@ for (const scenario of [
     assert.equal(await page.locator('.hall-row.is-dim').count(), 0, '흐린 행 없음(블로그 행 제거)')
     assert.equal(await page.locator('.hall-row').filter({ hasText: '유로트럭' }).evaluate(element => getComputedStyle(element).opacity), '1')
     assert.equal(await page.locator('.hall-row').filter({ hasText: 'Runtime' }).count(), 0, '보호 구역은 안내판에 없다')
-    const initialUrl = page.url()
+    // TKT-255: 일일 5지는 정적 공개본에서도 열린다(서버 없이 브라우저 저장만 쓴다). 열린 뒤에는 홀로 돌아와 이어서 검사한다.
     await page.locator('.hall-row').filter({ hasText: '일일 5지' }).click()
-    assert.equal(page.url(), initialUrl)
-    assert.match(await page.locator('.junction-access-toast').textContent(), /일일 5지 · 개통 준비 중/)
+    await page.locator('.daily5-page').waitFor()
+    assert.equal(new URL(page.url()).pathname, `${publicBase}daily5`)
 
     await page.goto(`${base}ets2/dev`)
     await page.locator('.ets2-dev-page.is-static-preview').waitFor()
