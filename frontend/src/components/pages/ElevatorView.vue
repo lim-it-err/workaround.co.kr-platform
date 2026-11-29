@@ -49,7 +49,7 @@ const {
       :status-tone="isStaticMode ? 'warn' : 'live'"
       :summary="isStaticMode ? `23층 · 승강기 ${elevatorCars.length}대 · 정지 상태 미리보기` : `23층 · 승강기 ${elevatorCars.length}대 · 정원 20명`"
       :prev-label="isTestRoute ? '← 환승 홀' : `← ${simHubName}`"
-      :exit-label="isTestRoute ? '환승 홀로 나가기' : `${simHubName}으로 돌아가기`"
+      :exit-label="isTestRoute ? '환승 홀로 나가기' : `${simHubName}로 돌아가기`"
       @exit="openPage(isTestRoute ? 'junction' : 'simhub')"
     />
 

@@ -65,7 +65,7 @@ function taxiStatusLabel(status) {
       status-tone="live"
       summary="9구역 · 보상/패널티 누적"
       :prev-label="isTestRoute ? '← 환승 홀' : `← ${simHubName}`"
-      :exit-label="isTestRoute ? '환승 홀로 나가기' : `${simHubName}으로 돌아가기`"
+      :exit-label="isTestRoute ? '환승 홀로 나가기' : `${simHubName}로 돌아가기`"
       @exit="openPage(isTestRoute ? 'junction' : 'simhub')"
     />
     <section class="station-lead taxi-timetable" aria-label="택시 실시간 지표">

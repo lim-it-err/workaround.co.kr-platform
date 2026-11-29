@@ -1,4 +1,6 @@
-﻿# TKT-087
+# TKT-087
+
+> **폐기 (D-045 v1.0 정리, 2026-11-29)**: Advisor Haiku 공급자 — TKT-192 에 흡수, 온라인 리뷰는 만들지 않음(D-041)
 
 ## 메타데이터
 - 제목: advisor 실 LLM provider — Claude Haiku 연동 (M2)

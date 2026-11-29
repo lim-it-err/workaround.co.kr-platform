@@ -62,7 +62,7 @@ test('취향선 P는 자취 밥상으로 개통되고 오늘의 추천을 알린
   assert.match(pantry.status, /^오늘의 한 상: .+/)
 })
 
-test('미스터리 트레인은 격납고·유로트럭·개발자·엘리베이터·택시·화이트채플 경계를 명시한다', () => {
+test('격납고 노선은 격납고·유로트럭·개발자·엘리베이터·택시·화이트채플 경계를 명시한다', () => {
   const simulation = LINES.find((line) => line.code === 'S')
   assert.deepEqual(simulation.mapStops.map((stop) => stop.label), [
     '격납고',
@@ -82,7 +82,7 @@ test('미스터리 트레인은 격납고·유로트럭·개발자·엘리베이
   assert.equal(simulation.sublinks.find((link) => link.label === '화이트채플').access, 'planned')
 })
 
-test('유로트럭 두 소역은 미스터리 트레인에서 위로 뻗는 수직 지선에 놓인다', () => {
+test('유로트럭 두 소역은 격납고에서 위로 뻗는 수직 지선에 놓인다', () => {
   const lab = JUNCTION_LINES.find((line) => line.id === 'lab')
   const simulation = lab.stations.find((station) => station.code === 'S')
   const truckStops = simulation.mapStops.filter((stop) => stop.pathIndex === 2)
