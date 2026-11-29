@@ -349,3 +349,8 @@
   - `.github/workflows/advisor-lab.yml`: `lab/**` push → 바뀐 미션 폴더마다 `mvn test` → `.grade/result.json`(+ 키가 있으면 Claude 리뷰 `.grade/review.md`) 을 같은 브랜치에 `[skip ci]` 커밋. Claude 키는 GitHub Secrets `ANTHROPIC_API_KEY`(PO 가 넣음). 없으면 리뷰 단계만 건너뛴다.
   - 공개 Advisor 페이지는 `raw.githubusercontent.com` 의 그 결과 JSON 을 읽어 「온라인 채점 결과」를 보여 준다(없으면 숨김). 방문자 localhost 는 여전히 부르지 않는다(TKT-239).
 - 위험: 저장소가 공개라 실습 코드·결과도 공개된다. 리뷰는 저장소에 쓰기 권한이 있는 사람의 push 에서만 돈다(포크에는 시크릿이 없음).
+
+## D-043 게이트웨이 하드코딩 폴백 보드 삭제 · **확정** (PO 2026-11-29)
+
+- 경위: TKT-252(게이트웨이 분리)에서 v0.2~0.4 시절 티켓 목록이 코드에 박힌 `FallbackBoard` 를 동작 불변 원칙상 남기고 PM 이 삭제를 권고 → PO 「머지했어, 보드 삭제해줘」.
+- 내용: board.md 를 못 읽으면 옛 티켓 대신 **빈 보드**(같은 JSON 모양, `source: "fallback"`·`reason` 유지)를 돌려준다. 티켓: TKT-254.

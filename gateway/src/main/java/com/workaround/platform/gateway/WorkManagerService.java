@@ -52,7 +52,12 @@ final class WorkManagerService {
   }
 
   private Map<String, Object> fallbackWorkManagerBoard(String reason) {
-    return boardResponse("fallback", reason, FallbackBoard.ticketsByStatus(), true);
+    Map<String, List<Map<String, Object>>> ticketsByStatus = new LinkedHashMap<>();
+    ticketsByStatus.put("backlog", List.of());
+    ticketsByStatus.put("started", List.of());
+    ticketsByStatus.put("need_review", List.of());
+    ticketsByStatus.put("finished", List.of());
+    return boardResponse("fallback", reason, ticketsByStatus, true);
   }
 
   private Map<String, Object> boardResponse(
