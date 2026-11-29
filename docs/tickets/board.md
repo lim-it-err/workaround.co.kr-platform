@@ -73,7 +73,7 @@
 ## Finished
 
 - `TKT-247` `[FE]` Advisor 셸 v0.9 모선 테마(검은 바탕·프레임·line-d 상단바, 라이트 테마 제거) — r1 통과 (2026-11-28, v0.9.6, Sonnet 5.5)
-- `TKT-248` `P1` `v0.9.7` `started` `[INFRA]` 로컬에서도 7000/advisor/ 로 Advisor 열기 (메인 dev 프록시)
+- `TKT-248` `[INFRA]` 로컬에서도 7000/advisor/ 로 Advisor 열기 (메인 dev 프록시) — r1 통과 (2026-11-29, v0.9.7, Sonnet 5.5)
 - `TKT-249` `P2` `v0.9.7` `backlog` `[FE]` 안 쓰는 프런트 파일·빌드 산출물·옛 샘플 서비스 삭제 (248 뒤)
 - `TKT-250` `P2` `v0.9.7` `backlog` `[INFRA]` Windows 전용 스크립트 정리 + 로컬 실행 문서 맥 기준 (249 뒤)
 - `TKT-251` `P2` `v0.9.7` `backlog` `[FE]` styles.css 미사용 규칙 삭제 + 토큰 한 곳 (249 뒤)

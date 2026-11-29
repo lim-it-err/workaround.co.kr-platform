@@ -287,6 +287,8 @@ npm --prefix frontend run preview -- --base=/workaround.co.kr-platform/ --port 4
 
 맥에서 로컬 서버를 백그라운드로 띄우려면 `tools/local-start.sh [main|advisor|all] [--profile mock|claude|ollama]` (기본 `main`·`mock`). 실제 주소를 출력하고, 이미 떠 있으면 「이미 실행 중」으로 끝낸다. 로그·pid 는 `.local/` (gitignore). `node_modules` 가 없으면 설치 안내만 하고 실패한다. `claude` 는 환경 변수 `ANTHROPIC_API_KEY` 가 필요하다.
 
+맥에서 `tools/local-start.sh all` 로 띄우면 Advisor 도 Pages 와 같은 주소 구조로 <http://127.0.0.1:7000/advisor/> 에서 열린다(메인 dev 서버가 `/advisor` 를 Advisor vite 5173 으로 프록시, 꺼져 있으면 안내 한 장). 5173 단독은 <http://127.0.0.1:5173/advisor/>.
+
 맥에서 떠 있는 로컬 서버(7000·7001·4173~4175·5173·8080·8003 과 `infra/home` compose)를 한 번에 내리려면 `tools/local-stop.sh` (`--dry-run` 은 대상만 출력). 이 저장소 경로에서 띄운 프로세스만 내리고 다른 프로젝트의 것은 「건너뜀」으로 남긴다. Advisor 만은 `services/advisor/local.sh stop`. Windows 는 `tools/stop-local-preview.ps1`.
 
 ## 로컬 Node / npm 기준
