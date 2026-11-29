@@ -1,6 +1,5 @@
 import { ref } from 'vue'
-
-const STORAGE_KEY = 'advisor.learner.v1'
+import { STORAGE_KEY } from './learnerStorage.js'
 
 function readNickname() {
   try {
