@@ -10,6 +10,7 @@ tools/local-node/
 
 # Java / Python generated files
 gateway/target/
+**/target/
 services/**/__pycache__/
 *.pyc
 

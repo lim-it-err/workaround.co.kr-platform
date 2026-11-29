@@ -63,7 +63,7 @@ function mulberry32(seed) {
   }
 }
 
-export function contextTags(dateKey) {
+function contextTags(dateKey) {
   const date = new Date(`${dateKey}T12:00:00`)
   const month = date.getMonth() + 1
   const day = date.getDay()

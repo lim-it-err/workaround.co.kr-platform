@@ -2,7 +2,7 @@
 
 # TKT-251 `[FE]` styles.css 안 쓰는 규칙 지우기 + 토큰 한 곳으로
 
-- 상태: backlog · **P2 · v0.9.7** · 담당: dev 서브에이전트(Sonnet). 선행: TKT-249(JunctionMap 등 삭제 후 클래스 사용처 재판정).
+- 상태: started · **P2 · v0.9.7** · 담당: dev 서브에이전트(Sonnet). 선행: TKT-249(JunctionMap 등 삭제 후 클래스 사용처 재판정).
 - 근거: PO 「종합적으로 리팩토링까지」. `frontend/src/styles.css` 6,155줄은 티켓 순서로 덧붙인 기록이다. PM 감사에서 클래스 467개 중 약 145개가 `.vue`·`.js`·`index.html` 어디에도 없다(예: `archive-*`, `studio-*`, `blog-primary-*`, `wayfinding-bar`, `test-route-*`, `runtime-*`, `rail-*`, `dispatch-*`, `hero-panel`, `car-*`, `slice-*`, `signal-*`, `left-0/35/63/88`, `line-card/grid/cta`, `portal-header`, `queue-chip`, `rr-*`, `xfer`, JunctionMap 3242–3490 구역). 5655행에 두 번째 `:root`(`--line-a`).
 
 ## scope
