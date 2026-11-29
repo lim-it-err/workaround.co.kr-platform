@@ -27,7 +27,10 @@ services:
     build:
       context: ../../gateway
     environment:
-      PLATFORM_API_KEY: ${PLATFORM_API_KEY}
+      # 공개 배포는 운영 검증(ProductionSecrets)을 켠다 — 키·해시가 비면 gateway 가 기동 실패.
+      APP_ENV: prod
+      PLATFORM_API_KEY: ${PLATFORM_API_KEY:?PLATFORM_API_KEY 를 .env.public-site 에 채우세요}
+      WORK_MANAGER_PASSWORD_SHA256: ${WORK_MANAGER_PASSWORD_SHA256:?WORK_MANAGER_PASSWORD_SHA256 을 .env.public-site 에 채우세요}
       OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://rtx5070-host:11434}
     expose:
       - "8080"

@@ -17,7 +17,7 @@
 
 - 트렁크는 `main`. 버전마다 `codex/vX.Y.Z` 브랜치 → PR → PO 가 `main` 머지 → GitHub Pages 자동 배포. 태그 push 는 PO.
 - 마지막 태그는 `v0.8.3`. `v0.8.4`·`v0.9.0`~`v0.9.9` 는 `main` 에 병합·배포됐고 태그는 PO 대기다.
-- 루트 `VERSION` 은 `0.9.9` (`v1.0.0` 은 병합 뒤 갱신).
+- 루트 `VERSION` 은 이 PR 에서 `1.0.0` (main 병합 = Pages 자동 배포). 태그 `v1.0.0` 은 PO.
 - **배포 일정표: [`docs/release-plan.md`](release-plan.md)** — 패치·마이너·메이저 구분, v1.x·v2.x 계획.
 
 ### `v1.0.0` — 후보 (정적 공개본 완성판, D-045)

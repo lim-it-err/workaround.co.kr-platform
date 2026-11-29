@@ -18,8 +18,17 @@
 		file_server
 	}
 
-	handle /api/* {
+	# /api 는 허용 목록 방식 — infra/home/Caddyfile 과 같다(TKT-222·257).
+	# 공개 화면이 읽는 GET/HEAD 3개만 게이트웨이로 보내고 나머지는 전부 403.
+	@apiPublic {
+		method GET HEAD
+		path /api/health /api/services /api/runtime
+	}
+	handle @apiPublic {
 		reverse_proxy gateway:8080
+	}
+	handle /api/* {
+		respond "forbidden" 403
 	}
 
 	handle {

@@ -58,11 +58,13 @@ const simHubCards = computed(() => [
     status: '로컬 전용',
     accent: 'line-s',
     cta: '개발 도구 열기',
-    staticAccess: 'server'
+    staticAccess: 'server',
+    localOnly: true
   }
 ])
-const featuredSimCard = computed(() => simHubCards.value[0])
-const secondarySimCards = computed(() => simHubCards.value.slice(1))
+const visibleSimCards = computed(() => simHubCards.value.filter(card => !(props.isStaticMode && card.localOnly)))
+const featuredSimCard = computed(() => visibleSimCards.value[0])
+const secondarySimCards = computed(() => visibleSimCards.value.slice(1))
 
 function showStaticSimNotice(event) {
   const rect = event?.currentTarget?.getBoundingClientRect()
@@ -123,7 +125,7 @@ onBeforeUnmount(() => {
       <p>{{ featuredSimCard.summary }}</p>
       <button
         type="button"
-        class="primary-button"
+        :class="isStaticMode ? 'ghost-button' : 'primary-button'"
         :aria-label="isStaticMode ? `${featuredSimCard.displayName} · 서버 시뮬 · 정적 공개본에서는 준비 중` : undefined"
         @click="openSimCard(featuredSimCard, $event)"
       >

@@ -171,10 +171,9 @@ for (const scenario of [
     assert.equal(await page.locator('.ets2-dev-content').getAttribute('inert'), '')
     assert.notEqual(await page.locator('.ets2-dev-content').evaluate(element => getComputedStyle(element).filter), 'none')
     await page.goto(`${base}sim`)
-    const devRow = page.locator('.tone-service-row').filter({ hasText: '유로트럭 개발자' })
-    await devRow.getByRole('button', { name: '개발 도구 열기', exact: true }).click()
+    assert.equal(await page.locator('.tone-service-row').filter({ hasText: '유로트럭 개발자' }).count(), 0, '정적 공개본 격납고에는 로컬 전용 개발자 카드가 없다')
+    assert.equal(await page.locator('.tone-service-row').count(), 2)
     assert.match(page.url(), /\/sim$/)
-    assert.equal(await page.locator('.junction-access-toast').textContent(), '개발자 페이지 · 로컬 전용')
 
     if (scenario.width < 900) {
       assert.equal(await page.locator('.mobile-quick-nav').getByRole('button', { name: '승강장', exact: true }).count(), 1)
