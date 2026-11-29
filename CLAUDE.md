@@ -4,9 +4,9 @@
 
 ## 기준선 (먼저 읽을 것)
 
-- **트렁크는 `main` 이다 (D-002 개정·D-027, 2026-09-28 승격 — v0.7.0 = `b1f4959` 트리).** v0.8.0 작업 브랜치 = **`codex/v0.8.0-live`**(main 에서 분기, 배치 병합 U-38: PM 게이트 후 `main` 에 `--no-ff`, push 는 PO). `codex/v0.6.0-line`·`codex/v0.7.0-tone` 은 동결(참조용, push 금지). `claude/ux-overhaul-stale-base-2026-08-16` 브랜치는 낡은 main 기준 작업의 보존본으로 **병합 금지.**
+- **트렁크는 `main` 이다 (D-002 개정·D-027, 2026-09-28 승격 — v0.7.0 = `b1f4959` 트리).** 작업 브랜치는 **버전마다 `codex/vX.Y.Z`**(`main` 에서 분기, 한 폴더에서 브랜치만 전환 — 버전별 worktree 금지). PM 게이트·커밋 → 작업 브랜치 push → `main` 으로 PR → PO 머지(태그·`main` push 는 PO). `codex/v0.6.0-line`·`codex/v0.7.0-tone`·`codex/v0.8.0-live` 는 동결(참조용, push 금지). `claude/ux-overhaul-stale-base-2026-08-16` 브랜치는 낡은 main 기준 작업의 보존본으로 **병합 금지.**
 - 이 저장소는 **통합 모선**이다 (D-003·D-004): 확장은 repo 신설이 아니라 모노레포 폴더로 받는다. 편입 대상 — developer advisor, 화이트채플, +1(Q-013).
-- 제품 방향: **블로그 중심 첫 공개 사이트 + 실험 놀이터** (`docs/roadmap.md`, 2026-07-05 PO 확정). 운영 도구(Work Manager)는 보호 경로 뒤.
+- 제품 방향: **실험 놀이터 중심 공개 사이트** — 블로그 본선은 운행 중단(D-031, 2026-10-25, 코드 보존). 운영 노트(Work Manager 첫 화면)는 공개(D-033), 명령 실행은 보호 경로 뒤. 버전 체계는 D-045(v1.0.0 = 정적 공개본 완성판, 배포 파이프라인 = v2.0.0) — `docs/roadmap.md`.
 
 ## 역할
 
@@ -25,7 +25,7 @@
 
 ## 세션 시작 시퀀스
 
-1. 브랜치 확인 — 작업 브랜치 `codex/v0.8.0-live` 인지, 트렁크는 `main` 인지부터 본다.
+1. 브랜치 확인 — 지금 버전의 작업 브랜치 `codex/vX.Y.Z` 인지, 트렁크는 `main` 인지부터 본다.
 2. `docs/tickets/board.md` — need_review 우선. 리뷰어 초안은 없다 — PM 게이트·실화면 직접(U-33); 디자이너 `UX-TKT-###` 초안이 있으면 판정 입력으로.
 3. `docs/history/` 최신 파일로 맥락 복원.
 4. `../ASK.md` 에 PO 답변이 있으면 반영이 최우선.
@@ -35,5 +35,5 @@
 - gateway는 얇게 (라우팅·인증·티켓·헬스 집계·Work Manager 조회). 비즈니스 로직은 `services/`.
 - 서비스 계약: 자체 README·Dockerfile·`/health`·API 문서·환경변수 문서. 정적 자산 계약은 D-005(제안됨) 참조.
 - 외부 RTX5070 Ollama는 언제든 없을 수 있다 — 서비스는 Ollama 직접 의존 금지, graceful degradation 필수.
-- 호스팅: 자가 서버 Docker + Caddy(TLS 자동), 대표 도메인 workaround.co.kr (`docs/hosting-options.md`).
+- 호스팅: 공개본은 GitHub Pages(정적, `main` 머지 시 자동 배포). 당분간 집 PC(.100) Docker(web + 선택 gateway + cloudflared) 가 같은 정적 빌드를 Cloudflare Tunnel 로 직접 서빙한다(D-037, `infra/home/`) — `/api` 는 GET 3개만 공개. 대표 도메인 workaround.co.kr 이전과 배포 파이프라인은 v2.0.0.
 - 문서·커밋 메시지는 한국어 (트렁크 기준 이미 한국어화 완료).
