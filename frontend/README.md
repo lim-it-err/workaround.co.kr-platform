@@ -23,47 +23,20 @@
 - `v0.5.0` 프로토타입 하위 경로는 `taxi`, `ops`, `signals` 로 분리한다.
 - `/api` 요청은 로컬 게이트웨이 `http://localhost:8080` 으로 프록시한다.
 
-## 정식 Node / npm 기준선
+## 로컬 Node / npm 기준 (macOS)
 
-- 프런트엔드의 정식 로컬 기준선은 Windows x64 `Node.js 22 LTS` 와 함께 설치되는 `npm`, `npx` 가 PATH 에 잡힌 상태다.
-- 권장 확인 명령은 아래와 같다.
+- 기준선은 `Node.js 20+` 와 함께 설치되는 `npm`, `npx` 가 PATH 에 잡힌 상태다. 확인: `node --version && npm --version`.
+- 저장소 루트에서 실행한다.
 
-```powershell
-node --version
-npm --version
-npx --version
+```bash
+npm --prefix frontend install
+npm --prefix frontend run dev -- --host 0.0.0.0 --port 7000
+npm --prefix frontend run build
+tools/local-start.sh all     # 메인 7000 + 게이트웨이 8080 + Advisor 5173 을 백그라운드로
+tools/local-stop.sh          # 한 번에 내리기
 ```
 
-- 표준 실행 절차는 아래와 같다.
-
-```powershell
-Set-Location frontend
-npm install
-npm run dev -- --host 0.0.0.0 --port 7000
-npm run build
-```
-
-- 저장소 루트에서는 아래 wrapper 로 같은 흐름을 호출할 수 있다.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\run-frontend-install.ps1
-powershell -ExecutionPolicy Bypass -File .\tools\run-frontend-dev.ps1
-powershell -ExecutionPolicy Bypass -File .\tools\run-frontend-build.ps1
-powershell -ExecutionPolicy Bypass -File .\tools\start-local-preview.ps1
-```
-
-- `tools/start-local-preview.ps1` 는 `frontend:7000`, `gateway:8080`, `elevator-service:8003` 를 한 번에 띄우고 readiness 를 확인한다.
-- 엘리베이터 서비스는 로컬 Python 실행을 먼저 시도하고, 필요하면 Docker fallback 으로 `8003` 을 올린다.
-- 중지는 `powershell -ExecutionPolicy Bypass -File .\tools\stop-local-preview.ps1` 를 사용한다.
-
-## fallback 메모
-
-- 현재 Codex 작업 세션처럼 PATH 에 `node`, `npm`, `npx` 가 없을 수 있다.
-- 저장소 안 `tools/local-node/node.exe` 는 임시 fallback Node 실행 파일이다.
-- `tools/local-node/npm.cmd` 는 완전한 npm 배포본이 아니므로 `npm install`, `npm run build` 의 기준선으로 간주하지 않는다.
-- `tools/run-frontend-dev.ps1`, `tools/run-frontend-build.ps1` 는 PATH 에 `npm` 이 있으면 정식 명령을 그대로 쓰고, 없으면 `frontend/node_modules/vite/bin/vite.js` 를 직접 실행하는 fallback 으로 내려간다.
-- 이 fallback 경로는 이미 `frontend/node_modules/` 가 준비된 세션의 재현용이다. 새로운 의존성 설치, lockfile 재생성, npm 기반 표준 검증은 정식 Node/npm 설치 뒤 다시 수행한다.
-- 현재 기준선은 `powershell -ExecutionPolicy Bypass -File .\tools\check-node-toolchain.ps1` 로 다시 확인할 수 있다.
+- `tools/local-start.sh [main|advisor|all]` 의 자세한 동작은 루트 `README.md` 의 「테스트 / 커버리지」 절을 본다.
 
 ## 릴리즈 기준
 

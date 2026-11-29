@@ -6,11 +6,11 @@
 
 문서 인코딩 기준:
 
-- `docs/`, `design/`, 루트 `README.md`, `AGENTS.md` 같은 운영 문서는 `UTF-8 with BOM` 으로 저장한다.
+- `docs/`, `design/`, 루트 `README.md`, `AGENTS.md` 같은 운영 문서는 `UTF-8`(BOM 선택)로 저장한다.
 - PowerShell, Python, Node 로 문서를 읽고 쓸 때는 인코딩을 명시하고, 기본 ANSI 인코딩으로 다시 저장하지 않는다.
-- 저장 기준 점검은 `powershell -NoProfile -ExecutionPolicy Bypass -File tools/check-docs-encoding.ps1` 로 실행한다.
+- 저장 기준 점검은 `node tools/check-docs-encoding.mjs --quiet` 로 실행한다.
 - 실패 예시:
-  - `[FAIL] missing UTF-8 BOM :: .\docs\tickets\board.md`
+  - `[FAIL] mojibake (…) :: docs/tickets/board.md`
   - `[FAIL] invalid UTF-8 byte sequence :: .\design\ui-ux-rules.md`
 
 ## 폴더

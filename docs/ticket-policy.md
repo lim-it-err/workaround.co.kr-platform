@@ -77,10 +77,10 @@ MVP 런타임 상태는 아래 값을 지원한다.
 - 수정이 끝나고 다른 작업자가 읽어도 되는 상태가 되면 `문서 상태: 작성완료` 로 바꾼다.
 - 티켓 문서는 `## 메타데이터` 안에 `- 문서 상태: ...` 필드를 둔다.
 - 구조 문서, 히스토리 문서, 디자인 문서는 문서 상단에 `문서 상태: ...` 줄을 두거나 기존 메타데이터 위치에 같은 값을 둔다.
-- `docs/`, `design/`, 루트 `README.md`, `AGENTS.md` 같은 운영 문서는 기본 저장 인코딩을 `UTF-8 with BOM` 으로 통일한다.
+- `docs/`, `design/`, 루트 `README.md`, `AGENTS.md` 같은 운영 문서는 기본 저장 인코딩을 `UTF-8`(BOM 선택)로 통일한다.
 - PowerShell 로 문서를 읽고 쓸 때는 `Get-Content -Encoding UTF8`, `Set-Content -Encoding UTF8` 처럼 인코딩을 명시한다.
 - Python, Node, PowerShell 스크립트가 문서를 다시 저장할 때는 시스템 기본 인코딩이나 ANSI 계열로 떨어지지 않게 명시적으로 UTF-8 을 사용한다.
-- 운영 문서를 수정한 뒤에는 `powershell -NoProfile -ExecutionPolicy Bypass -File tools/check-docs-encoding.ps1` 로 BOM/UTF-8 기준을 다시 점검한다.
+- 운영 문서를 수정한 뒤에는 `node tools/check-docs-encoding.mjs --quiet` 로 UTF-8·깨진 글자(mojibake) 기준을 다시 점검한다.
 - `문서 상태: 수정중` 인 문서는 초안 또는 잠금 상태로 보고, 다른 작업자는 그 문서를 기준 문서나 착수 근거로 쓰지 않는다.
 - worker, orchestrator, designer 는 다른 작업자가 `문서 상태: 수정중` 으로 잠가 둔 문서를 가져와 후속 작업의 기준 문서처럼 쓰지 않는다.
 
@@ -127,7 +127,7 @@ Work Manager 운영 경로는 별도의 저장소 티켓 수명주기를 직접 
 - 버전이 붙는 PR 은 대상 버전(`v0.4.0`, `v0.5.0`, `infra`, `chore`)을 제목 또는 본문 첫머리에 반드시 드러낸다.
 - 저장소 기본 PR 형식은 `.github/pull_request_template.md` 를 따르고, PR 제목은 `[v0.4.0]`, `[infra]`, `[chore]` 같은 prefix 를 기본값으로 쓴다.
 - PR 본문은 template 의 `Target Version`, `Feature Theme`, one-version-one-feature 체크리스트를 유지한다.
-- 로컬 검증은 `tools/check-pr-version-metadata.ps1`, CI 검증은 `.github/workflows/pr-version-guard.yml` 을 기준으로 본다.
+- 로컬 검증은 `tools/check-pr-version-metadata.mjs`, CI 검증은 `.github/workflows/pr-version-guard.yml` 을 기준으로 본다.
 - `v0.2.0` 배포 승인 전에는 릴리스 완료처럼 보이는 문구를 쓰지 않는다.
 - 실제 PR 을 열었으면 PR 링크와 상태를 티켓, 보드, 히스토리에 남긴다.
 

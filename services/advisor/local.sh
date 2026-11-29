@@ -36,8 +36,8 @@ if curl -s -m 1 -o /dev/null "http://localhost:8080/health"; then
   exit 1
 fi
 
-# 프런트를 127.0.0.1 로 열므로 백엔드 CORS 에도 허용 (기본값은 localhost 만)
-export ADVISOR_CORS_ALLOWED_ORIGINS="${ADVISOR_CORS_ALLOWED_ORIGINS:-http://127.0.0.1:5173,http://localhost:5173}"
+# 프런트를 127.0.0.1 로 열고 메인(7000/7001) 프록시 경유로도 열리므로 백엔드 CORS 에도 허용 (기본값은 localhost 만)
+export ADVISOR_CORS_ALLOWED_ORIGINS="${ADVISOR_CORS_ALLOWED_ORIGINS:-http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:7000,http://localhost:7000,http://127.0.0.1:7001,http://localhost:7001}"
 
 logs="${TMPDIR:-/tmp}/advisor-local"
 mkdir -p "$logs"
@@ -75,16 +75,16 @@ if ! curl -s -m 1 "http://localhost:8080/health" 2>/dev/null | grep -q '"status"
   echo "❌ 백엔드가 90초 안에 뜨지 않았습니다. 로그: $logs/backend.log"; exit 1
 fi
 
-(cd "$root/frontend" && exec npm run dev -- --host 127.0.0.1 --port 5173 --strictPort) >"$logs/frontend.log" 2>&1 &
+(cd "$root/frontend" && exec npm run dev -- --host 127.0.0.1 --port 5173 --strictPort --base /advisor/) >"$logs/frontend.log" 2>&1 &
 front_pid=$!
 echo "$front_pid" >"$pids_dir/frontend.pid"
 for i in {1..30}; do
-  curl -s -m 1 -o /dev/null "http://127.0.0.1:5173/" && break
+  curl -s -m 1 -o /dev/null "http://127.0.0.1:5173/advisor/" && break
   if ! kill -0 "$front_pid" 2>/dev/null; then
     echo "❌ 프런트가 종료됐습니다. 로그: $logs/frontend.log"; exit 1
   fi
   sleep 1
 done
 
-echo "열 주소: http://127.0.0.1:5173  (${profile} · 종료 Ctrl-C 또는 ./local.sh stop)"
+echo "열 주소: http://127.0.0.1:5173/advisor/  (메인 7000 함께 실행 시 http://127.0.0.1:7000/advisor/)  (${profile} · 종료 Ctrl-C 또는 ./local.sh stop)"
 wait

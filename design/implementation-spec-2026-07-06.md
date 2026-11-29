@@ -479,4 +479,4 @@ span.badge.badge-arch   "보관"    // archived
 
 ## 부록 B. 인코딩
 
-이 문서는 UTF-8 with BOM. `tools/check-docs-encoding.ps1`가 `docs/`·`design/` 하위 모든 .md의 BOM을 강제한다. 저장 후 재인코딩·검증 필수(작성자 워크플로 참고).
+이 문서는 UTF-8 with BOM. `tools/check-docs-encoding.mjs`가 `docs/`·`design/` 하위 모든 .md의 BOM을 강제한다. 저장 후 재인코딩·검증 필수(작성자 워크플로 참고).

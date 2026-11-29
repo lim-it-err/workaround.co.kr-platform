@@ -2,7 +2,7 @@
 # 맥 로컬 시작 명령 (TKT-242) — tools/local-stop.sh 의 짝. 서버를 백그라운드로 띄우고 주소를 알려 준다.
 # 용법: tools/local-start.sh [main|advisor|all] [--profile mock|claude|ollama]   (기본 main, profile 기본 mock)
 #   main    메인 프런트(vite, 기본 7000 — 막혀 있으면 7001 …). 로그 .local/logs/main.log · pid .local/main.pid
-#   advisor 백엔드 8080 + 프런트 5173 (services/advisor/local.sh). 로그 .local/logs/advisor.log · pid .local/advisor.pid
+#   advisor 백엔드 8080 + 프런트 5173(base /advisor/ — 메인 실행 중이면 7000/advisor/ 로도 열림) (services/advisor/local.sh). 로그 .local/logs/advisor.log · pid .local/advisor.pid
 #   claude 는 환경 변수 ANTHROPIC_API_KEY 가 필요하다. 키를 묻거나 저장하지 않는다.
 # 이미 떠 있으면(이 저장소 프로세스) 다시 띄우지 않고 주소만 알려 준다. 끄기: tools/local-stop.sh
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
@@ -78,12 +78,12 @@ start_main() {
 start_advisor() {
   local pidf="$LOCAL/advisor.pid" pid p lp
   if pid_alive_mine "$pidf"; then
-    echo "이미 실행 중: 어드바이저 http://127.0.0.1:5173 (백엔드 8080)"; ok=1; return
+    echo "이미 실행 중: 어드바이저 http://127.0.0.1:5173/advisor/ (백엔드 8080)"; ok=1; return
   fi
   rm -f "$pidf"
   for p in 8080 5173; do
     for pid in $(listeners "$p"); do
-      if in_repo "$pid"; then echo "이미 실행 중: 어드바이저 (포트 $p 를 이 저장소가 사용 중) http://127.0.0.1:5173"; ok=1; return; fi
+      if in_repo "$pid"; then echo "이미 실행 중: 어드바이저 (포트 $p 를 이 저장소가 사용 중) http://127.0.0.1:5173/advisor/"; ok=1; return; fi
       echo "❌ 어드바이저: 포트 $p 를 다른 프로젝트가 쓰고 있어 띄우지 않습니다 (pid $pid)."; rc=1; return
     done
   done
@@ -95,8 +95,9 @@ start_advisor() {
   for _ in $(seq 1 240); do
     if ! kill -0 "$pid" 2>/dev/null; then fail_with_log "$LOGS/advisor.log" "$pidf"; rc=1; return; fi
     if curl -s -m 1 "http://localhost:8080/health" 2>/dev/null | grep -q '"status"' \
-       && curl -s -m 1 -o /dev/null "http://127.0.0.1:5173/"; then
-      echo "어드바이저 실행: http://127.0.0.1:5173 (profile $PROFILE · 백엔드 http://localhost:8080/health)"; ok=1; return
+       && curl -s -m 1 -o /dev/null "http://127.0.0.1:5173/advisor/"; then
+      echo "어드바이저 실행: http://127.0.0.1:5173/advisor/ (profile $PROFILE · 백엔드 http://localhost:8080/health)"
+      echo "어드바이저: http://127.0.0.1:7000/advisor/ (메인 함께 실행 시)"; ok=1; return
     fi
     sleep 0.5
   done

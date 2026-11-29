@@ -140,7 +140,6 @@ personal-platform/
 |- services/                  # 언어 독립 서브서비스
 |  |- elevator-service/       # 후속 서비스 계약 후보
 |  |- public-site/            # 공개 소개 페이지 정적 서비스
-|  |- sample-python-service/  # 레거시 예시 서비스
 |  `- sample-spring-service/  # 예시 서비스
 |- workers/                   # 티켓 subscriber / 작업 실행자 / 오케스트레이터 보조 루프
 |  |- ion2-worker/
@@ -272,30 +271,29 @@ npm --prefix frontend run preview -- --base=/workaround.co.kr-platform/ --port 4
 
 ## 테스트 / 커버리지
 
-- Node/npm 기준선 점검: `powershell -ExecutionPolicy Bypass -File .\tools\check-node-toolchain.ps1`
-- 프런트엔드 의존성 설치: `powershell -ExecutionPolicy Bypass -File .\tools\run-frontend-install.ps1`
-- 프런트엔드 빌드: `powershell -ExecutionPolicy Bypass -File .\tools\run-frontend-build.ps1`
-- 프런트엔드 개발 서버: `powershell -ExecutionPolicy Bypass -File .\tools\run-frontend-dev.ps1`
-- 통합 프리뷰 한 번에 기동: `powershell -ExecutionPolicy Bypass -File .\tools\start-local-preview.ps1`
-- 통합 프리뷰 중지: `powershell -ExecutionPolicy Bypass -File .\tools\stop-local-preview.ps1`
-- 게이트웨이 테스트 + JaCoCo 리포트: `powershell -ExecutionPolicy Bypass -File .\tools\run-gateway-tests.ps1`
+- Node/npm 기준선 점검: `node --version && npm --version`
+- 프런트엔드 의존성 설치: `npm --prefix frontend install`
+- 프런트엔드 빌드: `npm --prefix frontend run build`
+- 프런트엔드 개발 서버: `npm --prefix frontend run dev -- --host 0.0.0.0 --port 7000`
+- 통합 프리뷰 한 번에 기동: `tools/local-start.sh all`
+- 통합 프리뷰 중지: `tools/local-stop.sh`
+- 게이트웨이 테스트 + JaCoCo 리포트: `cd gateway && mvn -B test`
+- PR 제목·본문 버전 메타 검사: `node tools/check-pr-version-metadata.mjs --title "[v0.x.y] ..." --body "<PR 본문>"`
+- 문서 인코딩(BOM) 검사: `node tools/check-docs-encoding.mjs --quiet`
 - GitHub Actions CI: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 - 로컬 게이트웨이 커버리지 HTML 리포트: `gateway/target/site/jacoco/index.html`
 - GitHub Actions 커버리지 산출물: `gateway-jacoco-report` artifact
 
-`tools/start-local-preview.ps1` 는 `frontend:7000`, `gateway:8080`, `elevator-service:8003` 를 함께 올린다. 엘리베이터 서비스는 로컬 Python 실행을 먼저 시도하고, 실패하면 Docker container fallback 으로 `8003` 을 복구한다.
+로컬 서버를 백그라운드로 띄우려면 `tools/local-start.sh [main|advisor|all] [--profile mock|claude|ollama]` (기본 `main`·`mock`). 실제 주소를 출력하고, 이미 떠 있으면 「이미 실행 중」으로 끝낸다. 로그·pid 는 `.local/` (gitignore). `node_modules` 가 없으면 설치 안내만 하고 실패한다. `claude` 는 환경 변수 `ANTHROPIC_API_KEY` 가 필요하다.
 
-맥에서 로컬 서버를 백그라운드로 띄우려면 `tools/local-start.sh [main|advisor|all] [--profile mock|claude|ollama]` (기본 `main`·`mock`). 실제 주소를 출력하고, 이미 떠 있으면 「이미 실행 중」으로 끝낸다. 로그·pid 는 `.local/` (gitignore). `node_modules` 가 없으면 설치 안내만 하고 실패한다. `claude` 는 환경 변수 `ANTHROPIC_API_KEY` 가 필요하다.
+`tools/local-start.sh all` 로 띄우면 Advisor 도 Pages 와 같은 주소 구조로 <http://127.0.0.1:7000/advisor/> 에서 열린다(메인 dev 서버가 `/advisor` 를 Advisor vite 5173 으로 프록시, 꺼져 있으면 안내 한 장). 5173 단독은 <http://127.0.0.1:5173/advisor/>.
 
-맥에서 떠 있는 로컬 서버(7000·7001·4173~4175·5173·8080·8003 과 `infra/home` compose)를 한 번에 내리려면 `tools/local-stop.sh` (`--dry-run` 은 대상만 출력). 이 저장소 경로에서 띄운 프로세스만 내리고 다른 프로젝트의 것은 「건너뜀」으로 남긴다. Advisor 만은 `services/advisor/local.sh stop`. Windows 는 `tools/stop-local-preview.ps1`.
+떠 있는 로컬 서버(7000·7001·4173~4175·5173·8080·8003 과 `infra/home` compose)를 한 번에 내리려면 `tools/local-stop.sh` (`--dry-run` 은 대상만 출력). 이 저장소 경로에서 띄운 프로세스만 내리고 다른 프로젝트의 것은 「건너뜀」으로 남긴다. Advisor 만은 `services/advisor/local.sh stop`.
 
 ## 로컬 Node / npm 기준
 
-- 프런트엔드의 정식 로컬 기준선은 Windows x64 `Node.js 22 LTS` 와 함께 설치되는 `npm`, `npx` 가 PATH 에 잡힌 상태다.
-- 표준 실행 흐름은 `frontend/` 에서 `npm install`, `npm run dev -- --host 0.0.0.0 --port 7000`, `npm run build` 순서를 따른다.
-- `tools/run-frontend-dev.ps1`, `tools/run-frontend-build.ps1` 는 PATH 에 `npm` 이 있으면 위 표준 흐름을 그대로 사용한다.
-- PATH 에 `npm` 이 없는 Codex 작업 세션에서는 같은 스크립트가 저장소 안 `tools/local-node/node.exe` 와 `frontend/node_modules/vite/bin/vite.js` 로 fallback 실행을 시도한다.
-- 이 fallback 경로는 이미 `frontend/node_modules/` 가 준비된 세션의 임시 재현용이며, 새로운 의존성 설치나 lockfile 재생성의 대체 기준으로 쓰지 않는다.
+- 프런트엔드의 정식 로컬 기준선은 `Node.js 20+` 와 함께 설치되는 `npm`, `npx` 가 PATH 에 잡힌 상태다(macOS 기준).
+- 표준 실행 흐름은 저장소 루트에서 `npm --prefix frontend install`, `npm --prefix frontend run dev -- --host 0.0.0.0 --port 7000`, `npm --prefix frontend run build` 순서를 따른다.
 
 ## 문서 읽기 규칙
 
