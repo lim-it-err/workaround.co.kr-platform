@@ -19,6 +19,12 @@
 - [ ] 3. `node --test tools/__tests__/*.test.mjs` 통과. 버전 검사 포팅본을 실제 PR #17 본문·VERSION 으로 돌려 통과, 일부러 틀린 본문으로 실패 확인.
 - [ ] 4. README 의 로컬 실행 절을 그대로 복사해 실행하면 메인·Advisor 가 뜬다(실행 로그 한 줄).
 
+## 추가 범위 (PM 2026-11-29, REV-TKT-248-r1·REV-TKT-249-r1 후속)
+- `services/advisor/frontend/playwright.config.*` — webServer 포트를 **5174**(전용)로 바꿔 `tools/local-start.sh` 의 5173(base `/advisor/`)과 겹치지 않게. 로컬 서버가 켜진 채로 `npx playwright test` 가 통과해야 한다(완료 조건 5).
+- `README.md:143`·`services/README.md:25` 의 `sample-python-service` 언급 삭제(TKT-249 에서 폴더 삭제됨).
+
+- [ ] 5. `tools/local-start.sh all` 로 5173 을 띄운 상태에서 advisor `npx playwright test` 전체 통과(76) — 로그 첨부. 끝나고 서버 상태는 시작 때와 같게.
+
 ## 질문/에스컬레이션
 - (없음)
 
