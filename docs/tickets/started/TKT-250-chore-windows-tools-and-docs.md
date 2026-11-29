@@ -2,7 +2,7 @@
 
 # TKT-250 `[INFRA]` Windows 전용 스크립트 정리 + 로컬 실행 문서를 맥 기준으로
 
-- 상태: backlog · **P2 · v0.9.7** · 담당: dev 서브에이전트(Sonnet). 선행: TKT-248·TKT-249(README·tools 겹침).
+- 상태: started · **P2 · v0.9.7** · 담당: dev 서브에이전트(Sonnet). 선행: TKT-248·TKT-249(README·tools 겹침).
 - 근거: PO 2026-11-29 터미널에서 `./start-local-preview.ps1` 를 bash 로 실행해 실패. 개발 머신은 macOS 인데 `tools/` 에 옛 PowerShell 스크립트가 맥 스크립트와 나란히 있어 헷갈린다. PO 「종합적으로 리팩토링까지」.
 
 ## scope
