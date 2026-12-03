@@ -34,8 +34,14 @@ let timers = []
 function two(value) {
   return String(value).padStart(2, '0')
 }
-const now = new Date()
-const stamp = `${two(now.getMonth() + 1)}-${two(now.getDate())} ${two(now.getHours())}:${two(now.getMinutes())}`
+function readStamp() {
+  const now = new Date()
+  return `${two(now.getMonth() + 1)}-${two(now.getDate())} ${two(now.getHours())}:${two(now.getMinutes())}`
+}
+// TKT-261: 출발 안내 시각은 살아 있는 시계 — 1초마다 갱신하고 끝의 점을 켰다 끈다(모션 줄이기면 점 없이 시각만).
+const stamp = ref(readStamp())
+const dotOn = ref(true)
+let clockTimer = 0
 
 function clearTimers() {
   timers.forEach(window.clearTimeout)
@@ -57,6 +63,10 @@ function finishLog() {
 }
 
 onMounted(() => {
+  clockTimer = window.setInterval(() => {
+    stamp.value = readStamp()
+    dotOn.value = !dotOn.value
+  }, 1000)
   if (phase.value !== 'log') return
   BOOT_LOG.forEach((_, index) => {
     timers.push(window.setTimeout(() => { shownLines.value = index + 1 }, index * BOOT_LINE_MS))
@@ -68,6 +78,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   clearTimers()
+  window.clearInterval(clockTimer)
   removeSkipListeners()
 })
 
@@ -103,7 +114,7 @@ function press(row) {
       @select="selectFromMap"
     />
     <div class="hall-screen hall-board" :class="{ 'hall-fade': cameFromLog }" data-hall-board>
-      <h3 class="hall-title">환승 홀 · 출발 안내 <span class="hall-stamp">{{ stamp }}</span></h3>
+      <h3 class="hall-title">환승 홀 · 출발 안내 <span class="hall-stamp">{{ stamp }}<span v-if="!reducedMotion" class="hall-dot" :class="{ 'is-off': !dotOn }" aria-hidden="true">.</span></span></h3>
       <div class="hall-head" aria-hidden="true">
         <span>노선</span><span>행선지</span><span>상태</span>
       </div>
@@ -196,6 +207,8 @@ function press(row) {
   color: var(--muted);
   font-weight: 400;
 }
+
+.hall-dot.is-off { visibility: hidden; }
 
 .hall-head,
 .hall-row {

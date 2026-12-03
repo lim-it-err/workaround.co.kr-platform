@@ -233,6 +233,26 @@ for (const viewport of VIEWPORTS) {
     }
   })
 
+  test(`${tag} 기본: 출발 안내 시계 점은 1초마다 켜졌다 꺼지고 폭이 흔들리지 않는다 (TKT-261)`, async t => {
+    const page = await setup(t, viewport, { seen: true })
+    await enterHall(page)
+    const dot = page.locator('.hall-stamp .hall-dot')
+    assert.equal(await dot.count(), 1)
+    assert.equal(await dot.getAttribute('aria-hidden'), 'true')
+    const visibility = () => dot.evaluate(element => getComputedStyle(element).visibility)
+    const width = () => page.locator('.hall-stamp').evaluate(element => element.getBoundingClientRect().width)
+    const seen = new Set()
+    const widths = new Set()
+    for (let i = 0; i < 12; i += 1) {
+      seen.add(await visibility())
+      widths.add(Math.round(await width()))
+      await page.waitForTimeout(250)
+    }
+    assert.deepEqual([...seen].sort(), ['hidden', 'visible'], '점이 보였다 숨는다')
+    assert.equal(widths.size, 1, `점이 사라져도 폭 고정: ${[...widths]}`)
+    assert.match((await page.locator('.hall-stamp').textContent()).trim(), /^\d{2}-\d{2} \d{2}:\d{2}\.?$/)
+  })
+
   test(`${tag} 기본: 안내판 표·44px 행·노선색·행 이동·개통 준비 안내`, async t => {
     const page = await setup(t, viewport, { reducedMotion: true })
     await enterHall(page)
@@ -253,7 +273,12 @@ for (const viewport of VIEWPORTS) {
     await noOverflow(page)
     await assertNoEnglishSignage(page)
 
-    assert.equal(await page.locator('.hall-row .t-warn, .hall-row.is-planned').count(), 0, '개통 준비 행은 더 이상 없다(TKT-255)')
+    assert.equal(await page.locator('.hall-row.is-planned').count(), 0, '개통 준비 행은 더 이상 없다(TKT-255)')
+    assert.equal(await page.locator('.hall-row .t-warn').count(), 1, '노란 상태는 유로트럭 한 행(TKT-261)')
+    assert.equal(await page.locator('.hall-row').filter({ hasText: '유로트럭' }).locator('.hall-status.t-warn').count(), 1, '유로트럭 상태는 t-warn')
+    // TKT-261: 모션 줄이기에선 점 없이 시각만.
+    assert.equal(await page.locator('.hall-stamp .hall-dot').count(), 0, '모션 줄이기면 시계 점 없음')
+    assert.match((await page.locator('.hall-stamp').textContent()).trim(), /^\d{2}-\d{2} \d{2}:\d{2}\.?$/)
 
     const targets = [
       ['여행', /\/voyage$/, '여행 노선'],
