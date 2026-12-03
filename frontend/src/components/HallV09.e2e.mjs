@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { newSeoulContext } from '../e2eContext.mjs'
 
 // TKT-219 (D-036): 환승 홀 v0.9 — 출발 안내판(기본) · 화살표 선택 목록(lite) · 첫 방문 부팅 로그.
-// TKT-221: 블로그 행 제거(7행) · 유로트럭 「샘플」 · 운영 노트 「공개」 · 부팅 로그 버전은 RELEASE_VERSION 과 같다.
+// TKT-221: 블로그 행 제거(7행) · 유로트럭 「시운전중」 · 운영 노트 「운행」 · 부팅 로그 버전은 RELEASE_VERSION 과 같다.
 // 시간은 Playwright 가상 시계로 흘린다(호스트가 느려도 90ms·500ms 가 흔들리지 않는다).
 const { chromium } = createRequire(import.meta.url)('playwright')
 const publicBase = '/workaround.co.kr-platform/'
@@ -62,9 +62,9 @@ const EXPECTED_ROWS = [
   ['배움선', 'Advisor', '운행'],
   ['배움선', '일일 5지', '운행'],
   ['놀이선', '격납고', '운행'],
-  ['놀이선', '유로트럭', '샘플'],
+  ['놀이선', '유로트럭', '시운전중'],
   ['생활선', '자취 밥상', '운행'],
-  ['기지선', '운영 노트', '공개']
+  ['기지선', '운영 노트', '운행']
 ]
 const LITE_LABELS = ['여행', '자취 밥상', '운영 노트']
 
@@ -172,8 +172,8 @@ for (const viewport of VIEWPORTS) {
     }
     assert.match(logText, /기록선 여행 \.+ \[ 운행 \]/)
     assert.match(logText, /일일 5지 \.+ \[ 운행 \]/)
-    assert.match(logText, /유로트럭 \.+ \[ 샘플 \]/)
-    assert.match(logText, /운영 노트 \.+ \[ 공개 \]/)
+    assert.match(logText, /유로트럭 \.+ \[ 시운전중 \]/)
+    assert.match(logText, /운영 노트 \.+ \[ 운행 \]/)
     assert.match(logText, /환승 홀에 도착했습니다\./)
     await noOverflow(page)
     await assertNoEnglishSignage(page)
@@ -233,6 +233,26 @@ for (const viewport of VIEWPORTS) {
     }
   })
 
+  test(`${tag} 기본: 출발 안내 시계 점은 1초마다 켜졌다 꺼지고 폭이 흔들리지 않는다 (TKT-261)`, async t => {
+    const page = await setup(t, viewport, { seen: true })
+    await enterHall(page)
+    const dot = page.locator('.hall-stamp .hall-dot')
+    assert.equal(await dot.count(), 1)
+    assert.equal(await dot.getAttribute('aria-hidden'), 'true')
+    const visibility = () => dot.evaluate(element => getComputedStyle(element).visibility)
+    const width = () => page.locator('.hall-stamp').evaluate(element => element.getBoundingClientRect().width)
+    const seen = new Set()
+    const widths = new Set()
+    for (let i = 0; i < 12; i += 1) {
+      seen.add(await visibility())
+      widths.add(Math.round(await width()))
+      await page.waitForTimeout(250)
+    }
+    assert.deepEqual([...seen].sort(), ['hidden', 'visible'], '점이 보였다 숨는다')
+    assert.equal(widths.size, 1, `점이 사라져도 폭 고정: ${[...widths]}`)
+    assert.match((await page.locator('.hall-stamp').textContent()).trim(), /^\d{2}-\d{2} \d{2}:\d{2}\.?$/)
+  })
+
   test(`${tag} 기본: 안내판 표·44px 행·노선색·행 이동·개통 준비 안내`, async t => {
     const page = await setup(t, viewport, { reducedMotion: true })
     await enterHall(page)
@@ -253,7 +273,12 @@ for (const viewport of VIEWPORTS) {
     await noOverflow(page)
     await assertNoEnglishSignage(page)
 
-    assert.equal(await page.locator('.hall-row .t-warn, .hall-row.is-planned').count(), 0, '개통 준비 행은 더 이상 없다(TKT-255)')
+    assert.equal(await page.locator('.hall-row.is-planned').count(), 0, '개통 준비 행은 더 이상 없다(TKT-255)')
+    assert.equal(await page.locator('.hall-row .t-warn').count(), 1, '노란 상태는 유로트럭 한 행(TKT-261)')
+    assert.equal(await page.locator('.hall-row').filter({ hasText: '유로트럭' }).locator('.hall-status.t-warn').count(), 1, '유로트럭 상태는 t-warn')
+    // TKT-261: 모션 줄이기에선 점 없이 시각만.
+    assert.equal(await page.locator('.hall-stamp .hall-dot').count(), 0, '모션 줄이기면 시계 점 없음')
+    assert.match((await page.locator('.hall-stamp').textContent()).trim(), /^\d{2}-\d{2} \d{2}:\d{2}\.?$/)
 
     const targets = [
       ['여행', /\/voyage$/, '여행 노선'],

@@ -41,6 +41,8 @@
 
 ## Started
 
+
+
 - `TKT-085` `P1` `v2.0.0` `blocked` `[INFRA]` Cloudflare 도메인 — Tunnel 직접 서빙은 TKT-220·222(D-037)로 끝남. 남은 범위 = 도메인 이전(Q-022)
 
 ## Need Review
@@ -49,8 +51,12 @@
 
 
 
+
 ## Finished
 
+- `TKT-262` `[FE]` Advisor 모바일 — 코딩 미션 PC에서 열기 · 기획자 에디션 우선 — r2 통과 (2026-12-03, v1.0.2, Sonnet 5.5)
+- `TKT-261` `[FE]` 환승 홀 — 시운전중 노란색 · 출발 안내 시계 점 깜빡임 — r1 통과 (2026-12-03, v1.0.2, Sonnet 5.5)
+- `TKT-260` `[FE]` 환승 홀 상태 문구 — 유로트럭 시운전중 · 운영 노트 운행 — r1 통과 (2026-12-03, v1.0.1, Haiku)
 - `TKT-259` `[INFRA]` Advisor 실습 채점 악성 입력 보강 — 심볼릭 링크·묵은 결과·리뷰 3개 상한 — r1 통과 (2026-12-03, v1.0.1, Sonnet 5.5)
 - `TKT-258` `[INFRA]` Advisor 실습 리뷰 기본 모델 Opus → Haiku — r2 통과 (2026-12-03, v1.0.1, Haiku)
 - `TKT-257` `[INFRA]` v1.0 점검 — 보안 보강 · Vue 3.5.46 · Spring Boot 3.5.16 (audit 0) — r1 통과 (2026-11-29, v1.0.0, Sonnet 5.5)

@@ -18,10 +18,13 @@ import {
 import { formatDuration } from '../store/durationFormat.js'
 import { useMissions } from '../store/missions.js'
 import { usePractice } from '../store/practice.js'
+import { PC_ONLY_LABEL, PC_ONLY_NOTICE, isDeveloperOnly, useIsMobile } from '../store/mobileEdition.js'
 
 const route = useRoute()
 const learner = useMissions()
 const practice = usePractice()
+const isMobile = useIsMobile()
+const pcNoticeId = ref('')
 const visibleLimit = ref(30)
 const showAll = ref(false)
 const filters = reactive({
@@ -71,6 +74,16 @@ const lastPractice = computed(() => {
 const linkedCardId = computed(() => (typeof route.query.card === 'string' ? route.query.card : ''))
 const linkedCard = computed(() => [...cards.readingCards, ...cards.cinemaCards]
   .find((card) => card.id === linkedCardId.value) ?? null)
+
+// 모바일: 코딩 전용 미션은 목록에 남기되 열지 않는다 (TKT-262).
+function pcOnly(item) {
+  return isMobile.value && item.kind === 'mission'
+    && isDeveloperOnly(learner.state.missions.find((mission) => mission.id === item.sourceId))
+}
+
+function showPcNotice(item) {
+  pcNoticeId.value = pcNoticeId.value === item.id ? '' : item.id
+}
 
 function learnLink(path) {
   return { path, state: { from: '/learn', fromLabel: '배우기' } }
@@ -254,33 +267,55 @@ watch(filters, () => { visibleLimit.value = 30 }, { deep: true })
       </p>
 
       <div class="index-list">
-        <router-link
-          v-for="item in visibleItems"
-          :key="item.id"
-          :to="learnLink(item.href)"
-          class="index-row"
-          :class="{ 'mission-card': item.kind === 'mission' }"
-          :data-content-kind="item.kind"
-          :data-course-id="item.kind === 'course' ? item.sourceId : undefined"
-        >
-          <span class="row-emoji" aria-hidden="true">{{ item.emoji }}</span>
-          <span class="row-copy">
-            <span class="row-kicker">{{ item.kindLabel }} · {{ item.statusLabel }}</span>
-            <strong>{{ item.title }}</strong>
-            <small>{{ item.context }}</small>
-          </span>
-          <span class="row-meta" :class="{ 'course-time': item.kind === 'course' }">
-            <template v-if="item.kind === 'course'">
-              <strong>{{ item.nextMinutes === null ? '완료' : `다음 ${formatDuration(item.nextMinutes)}` }}</strong>
-              <span>전체 {{ formatDuration(item.minutes) }}</span>
-            </template>
-            <template v-else>
-              <span>{{ formatDuration(item.minutes) }}</span>
-              <span>{{ item.writesCode ? '코드 작성' : '코드 없음' }}</span>
-            </template>
-          </span>
-          <span class="row-arrow" aria-hidden="true">→</span>
-        </router-link>
+        <template v-for="item in visibleItems" :key="item.id">
+          <div
+            v-if="pcOnly(item)"
+            class="index-row pc-only mission-card"
+            role="link"
+            tabindex="0"
+            aria-disabled="true"
+            :data-content-kind="item.kind"
+            data-pc-only
+            @click="showPcNotice(item)"
+            @keydown.enter.prevent="showPcNotice(item)"
+            @keydown.space.prevent="showPcNotice(item)"
+          >
+            <span class="row-emoji" aria-hidden="true">{{ item.emoji }}</span>
+            <span class="row-copy">
+              <span class="row-kicker">{{ item.kindLabel }} · {{ item.statusLabel }}</span>
+              <strong>{{ item.title }}</strong>
+              <small>{{ item.context }}</small>
+            </span>
+            <span class="row-meta pc-open">{{ PC_ONLY_LABEL }}</span>
+            <p v-if="pcNoticeId === item.id" class="pc-notice" role="status">{{ PC_ONLY_NOTICE }}</p>
+          </div>
+          <router-link
+            v-else
+            :to="learnLink(item.href)"
+            class="index-row"
+            :class="{ 'mission-card': item.kind === 'mission' }"
+            :data-content-kind="item.kind"
+            :data-course-id="item.kind === 'course' ? item.sourceId : undefined"
+          >
+            <span class="row-emoji" aria-hidden="true">{{ item.emoji }}</span>
+            <span class="row-copy">
+              <span class="row-kicker">{{ item.kindLabel }} · {{ item.statusLabel }}</span>
+              <strong>{{ item.title }}</strong>
+              <small>{{ item.context }}</small>
+            </span>
+            <span class="row-meta" :class="{ 'course-time': item.kind === 'course' }">
+              <template v-if="item.kind === 'course'">
+                <strong>{{ item.nextMinutes === null ? '완료' : `다음 ${formatDuration(item.nextMinutes)}` }}</strong>
+                <span>전체 {{ formatDuration(item.minutes) }}</span>
+              </template>
+              <template v-else>
+                <span>{{ formatDuration(item.minutes) }}</span>
+                <span>{{ item.writesCode ? '코드 작성' : '코드 없음' }}</span>
+              </template>
+            </span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </router-link>
+        </template>
       </div>
 
       <p v-if="!filtered.length" class="empty-state">맞는 항목이 없습니다. 필터를 하나씩 풀어 보세요.</p>
@@ -335,6 +370,11 @@ input, select { box-sizing: border-box; min-height: 42px; width: 100%; padding: 
 .row-kicker { color: var(--accent-text); font-size: 11px; font-weight: 750; }
 .row-copy strong { overflow-wrap: anywhere; line-height: 1.35; }
 .row-copy small { color: var(--fg-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-only { cursor: default; }
+.pc-only .row-emoji, .pc-only .row-copy { opacity: .55; }
+.pc-only:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pc-open { color: var(--fg); font-weight: 700; font-size: 12px; }
+.pc-notice { grid-column: 2 / -1; margin: 0; color: var(--fg); font-size: 12.5px; }
 .row-meta { display: grid; gap: 3px; color: var(--fg-dim); font-size: 11px; text-align: right; white-space: nowrap; }
 .course-time strong { color: var(--fg); font-size: 12px; }
 .row-arrow { color: var(--accent-text); }
