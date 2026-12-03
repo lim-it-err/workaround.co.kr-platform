@@ -141,7 +141,7 @@ class ReviewTest(unittest.TestCase):
         out = buf.getvalue()
         self.assertIn("프롬프트 길이:", out)
         self.assertIn("A.java", out)
-        self.assertIn("claude-opus-5-5", out)
+        self.assertIn("claude-sonnet-5-5", out)
         self.assertFalse(os.path.exists(os.path.join(self.dir, ".grade", "review.md")))
 
     def test_no_key_skips(self):

@@ -17,10 +17,14 @@
 
 - 트렁크는 `main`. 버전마다 `codex/vX.Y.Z` 브랜치 → PR → PO 가 `main` 머지 → GitHub Pages 자동 배포. 태그 push 는 PO.
 - 마지막 태그는 `v0.8.3`. `v0.8.4`·`v0.9.0`~`v0.9.9` 는 `main` 에 병합·배포됐고 태그는 PO 대기다.
-- 루트 `VERSION` 은 이 PR 에서 `1.0.0` (main 병합 = Pages 자동 배포). 태그 `v1.0.0` 은 PO.
+- 루트 `VERSION` 은 이 PR 에서 `1.0.1` (main 병합 = Pages 자동 배포). 태그 `v1.0.0`·`v1.0.1` 은 PO.
 - **배포 일정표: [`docs/release-plan.md`](release-plan.md)** — 패치·마이너·메이저 구분, v1.x·v2.x 계획.
 
-### `v1.0.0` — 후보 (정적 공개본 완성판, D-045)
+### `v1.0.1` — 후보 (패치)
+
+- TKT-258: Advisor 실습 Claude 리뷰 기본 모델 `claude-opus-5-5` → `claude-sonnet-5-5`. API 키는 Max 구독자 월 API 크레딧으로 충당(PO 2026-12-03 시크릿 등록). 저장소 변수 `ADVISOR_REVIEW_MODEL` 로 여전히 덮어쓸 수 있다.
+
+### `v1.0.0` — PR #21 병합 (정적 공개본 완성판, D-045)
 
 - 범위: 지금 공개 사이트 — 환승 홀 · 여행 · Developer Advisor · 일일 5지 · 격납고 · 유로트럭 샘플 · 자취 밥상 · 운영 노트.
 - 최종 점검 수정분:

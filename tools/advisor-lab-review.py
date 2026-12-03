@@ -12,7 +12,7 @@ import urllib.request
 
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2026-10-21"
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "claude-sonnet-5-5"
 MAX_TOKENS = 8000
 CODE_BUDGET = 60 * 1024  # 코드 합계 상한(바이트)
 TIMEOUT = 300
