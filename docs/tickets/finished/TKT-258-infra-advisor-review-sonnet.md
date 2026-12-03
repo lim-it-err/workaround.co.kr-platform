@@ -1,15 +1,15 @@
 문서 상태: 작성완료
 
-# TKT-258 `[INFRA]` Advisor 실습 리뷰 기본 모델 Opus → Sonnet
+# TKT-258 `[INFRA]` Advisor 실습 리뷰 기본 모델 Opus → Haiku
 
 - 상태: finished · **P3 · v1.0.1** · 담당: dev 서브에이전트(Haiku).
-- 근거: PO 2026-12-03 「이거 그냥 우리 코드상에서 바꿀 수 있지」 — 저장소 변수 대신 코드 기본값으로. API 키는 Max 구독자 월 크레딧($100)으로 충당하므로 기본은 Sonnet.
+- 근거: PO 2026-12-03 「이거 그냥 우리 코드상에서 바꿀 수 있지」 — 저장소 변수 대신 코드 기본값으로. API 키는 Max 구독자 월 크레딧($100)으로 충당. 1차는 Sonnet 이었으나 PO 2026-12-03 「기본값은 haiku로 해줘」 로 Haiku(r2).
 
 ## scope
 - `tools/advisor-lab-review.py`, `tools/__tests__/advisor-lab-grade.test.py`.
 
 ## 완료 조건
-- [x] 1. `tools/advisor-lab-review.py` 의 `DEFAULT_MODEL` 을 `"claude-sonnet-5-5"` 로. `ADVISOR_REVIEW_MODEL` 환경변수 우선 동작은 그대로.
+- [x] 1. `tools/advisor-lab-review.py` 의 `DEFAULT_MODEL` 을 `"claude-haiku-5-5"` 로 (r1 Sonnet → r2 Haiku). `ADVISOR_REVIEW_MODEL` 환경변수 우선 동작은 그대로.
 - [x] 2. 테스트의 기본 모델 기대값(`claude-opus-5-5`)을 `claude-sonnet-5-5` 로.
 - [x] 3. 게이트: `python3 tools/__tests__/advisor-lab-grade.test.py` 10 통과 (파일명 하이픈 때문에 `-m unittest discover` 는 0개를 돌리고 OK 로 끝나는 무효 게이트 — 쓰지 않는다), `node --test tools/__tests__/*.test.mjs` 19 통과.
 
@@ -27,4 +27,5 @@
 ## 질문/에스컬레이션
 
 ## 리뷰 기록
-- r1 통과 (2026-12-03) — [REV-TKT-258-r1](../../reviews/REV-TKT-258-r1.md)
+- r1 통과 (2026-12-03, Sonnet) — [REV-TKT-258-r1](../../reviews/REV-TKT-258-r1.md)
+- r2 통과 (2026-12-03, PO 지시로 Haiku) — [REV-TKT-258-r2](../../reviews/REV-TKT-258-r2.md)
