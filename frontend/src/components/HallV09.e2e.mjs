@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { newSeoulContext } from '../e2eContext.mjs'
 
 // TKT-219 (D-036): 환승 홀 v0.9 — 출발 안내판(기본) · 화살표 선택 목록(lite) · 첫 방문 부팅 로그.
-// TKT-221: 블로그 행 제거(7행) · 유로트럭 「샘플」 · 운영 노트 「공개」 · 부팅 로그 버전은 RELEASE_VERSION 과 같다.
+// TKT-221: 블로그 행 제거(7행) · 유로트럭 「시운전중」 · 운영 노트 「운행」 · 부팅 로그 버전은 RELEASE_VERSION 과 같다.
 // 시간은 Playwright 가상 시계로 흘린다(호스트가 느려도 90ms·500ms 가 흔들리지 않는다).
 const { chromium } = createRequire(import.meta.url)('playwright')
 const publicBase = '/workaround.co.kr-platform/'
@@ -62,9 +62,9 @@ const EXPECTED_ROWS = [
   ['배움선', 'Advisor', '운행'],
   ['배움선', '일일 5지', '운행'],
   ['놀이선', '격납고', '운행'],
-  ['놀이선', '유로트럭', '샘플'],
+  ['놀이선', '유로트럭', '시운전중'],
   ['생활선', '자취 밥상', '운행'],
-  ['기지선', '운영 노트', '공개']
+  ['기지선', '운영 노트', '운행']
 ]
 const LITE_LABELS = ['여행', '자취 밥상', '운영 노트']
 
@@ -172,8 +172,8 @@ for (const viewport of VIEWPORTS) {
     }
     assert.match(logText, /기록선 여행 \.+ \[ 운행 \]/)
     assert.match(logText, /일일 5지 \.+ \[ 운행 \]/)
-    assert.match(logText, /유로트럭 \.+ \[ 샘플 \]/)
-    assert.match(logText, /운영 노트 \.+ \[ 공개 \]/)
+    assert.match(logText, /유로트럭 \.+ \[ 시운전중 \]/)
+    assert.match(logText, /운영 노트 \.+ \[ 운행 \]/)
     assert.match(logText, /환승 홀에 도착했습니다\./)
     await noOverflow(page)
     await assertNoEnglishSignage(page)

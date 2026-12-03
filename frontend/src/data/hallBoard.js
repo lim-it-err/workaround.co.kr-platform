@@ -12,16 +12,16 @@ export const HALL_LINES = {
   base: { name: '기지선', tone: 'base' }
 }
 
-// 상태 tone: ok(운행·샘플·공개) · warn(개통 준비 — 지금은 없음).
+// 상태 tone: ok(운행·시운전중) · warn(개통 준비 — 지금은 없음).
 // 행 순서는 시안과 같다. 블로그 행은 TKT-221 에서 뺐다 — 블로그 본선 운행 중단(D-031)은 주소 진입 안내(토스트)로만 남는다.
 export const HALL_ROWS = [
   { id: 'voyage', line: 'record', destination: '여행', status: '운행', tone: 'ok', page: 'voyage' },
   { id: 'advisor', line: 'learn', destination: 'Advisor', status: '운행', tone: 'ok', entryPath: '/advisor/' },
   { id: 'daily5', line: 'learn', destination: '일일 5지', status: '운행', tone: 'ok', page: 'daily5' },
   { id: 'simhub', line: 'play', destination: '격납고', status: '운행', tone: 'ok', page: 'simhub' },
-  { id: 'ets2', line: 'play', destination: '유로트럭', status: '샘플', tone: 'ok', page: 'ets2' },
+  { id: 'ets2', line: 'play', destination: '유로트럭', status: '시운전중', tone: 'ok', page: 'ets2' },
   { id: 'pantry', line: 'life', destination: '자취 밥상', status: '운행', tone: 'ok', page: 'pantry' },
-  { id: 'work', line: 'base', destination: '운영 노트', status: '공개', tone: 'ok', page: 'work' }
+  { id: 'work', line: 'base', destination: '운영 노트', status: '운행', tone: 'ok', page: 'work' }
 ]
 
 // 환승 홀 노선도(TKT-226) — viewBox 720×200 좌표만. 역 이름·상태·tone 은 HALL_ROWS/HALL_LINES 에서 읽는다.
@@ -71,9 +71,9 @@ export const BOOT_LOG = [
   { text: '[ 0.052]', line: 'learn', rest: 'Advisor .........', status: '[ 운행 ]', statusTone: 'ok' },
   { text: '[ 0.053]', line: 'learn', rest: '일일 5지 ........', status: '[ 운행 ]', statusTone: 'ok' },
   { text: '[ 0.061]', line: 'play', rest: '격납고 ..........', status: '[ 운행 ]', statusTone: 'ok' },
-  { text: '[ 0.062]', line: 'play', rest: '유로트럭 ........', status: '[ 샘플 ]', statusTone: 'ok' },
+  { text: '[ 0.062]', line: 'play', rest: '유로트럭 ........', status: '[ 시운전중 ]', statusTone: 'ok' },
   { text: '[ 0.070]', line: 'life', rest: '자취 밥상 .......', status: '[ 운행 ]', statusTone: 'ok' },
-  { text: '[ 0.081]', line: 'base', rest: '운영 노트 .......', status: '[ 공개 ]', statusTone: 'ok' },
+  { text: '[ 0.081]', line: 'base', rest: '운영 노트 .......', status: '[ 운행 ]', statusTone: 'ok' },
   { tone: 'h', text: '환승 홀에 도착했습니다.' }
 ]
 
