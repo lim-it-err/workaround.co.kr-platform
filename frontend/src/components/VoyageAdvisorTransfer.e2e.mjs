@@ -100,20 +100,35 @@ for (const scenario of [
 
     await page.getByRole('heading', { name: '비엔나 1900', exact: true }).waitFor()
     assert.match(page.url(), /\/advisor\/courses\/vienna-1900$/)
-    await page.locator('[data-mission-id="v1900-f-belvedere-route"]').click()
-    await page.getByRole('heading', { name: '벨베데레를 연대순으로 걷기', exact: true }).waitFor()
-    assert.equal(
-      await page.locator('svg.voyage-return__loop path').getAttribute('d'),
-      'M58 18.55 A33 33 0 1 1 38 18.55',
-      'Advisor 역방향 링크도 D-018 C 심볼을 사용해야 한다'
-    )
-    if (process.env.VOYAGE_ADVISOR_SCREENSHOT_DIR) {
-      await page.screenshot({
-        path: `${process.env.VOYAGE_ADVISOR_SCREENSHOT_DIR}/advisor-mission-${scenario.width}-${scenario.theme}.png`,
-        fullPage: true
-      })
+    const beforeUrl = page.url()
+    if (scenario.width < 768) {
+      // TKT-262: 모바일은 코딩 전용 미션을 열지 않는다 — 안내만 나오고, 거기서 정류장으로 돌아간다.
+      await page.locator('[data-mission-id="v1900-f-belvedere-route"]').click({ force: true })
+      assert.equal(page.url(), beforeUrl, '모바일에서는 코딩 미션으로 이동하지 않는다')
+      await page.getByText('이 미션은 코드를 직접 고치는 실습이라 PC에서 열 수 있습니다').waitFor()
+      if (process.env.VOYAGE_ADVISOR_SCREENSHOT_DIR) {
+        await page.screenshot({
+          path: `${process.env.VOYAGE_ADVISOR_SCREENSHOT_DIR}/advisor-mission-${scenario.width}-${scenario.theme}.png`,
+          fullPage: true
+        })
+      }
+      await page.getByRole('link', { name: /이 미션의 정류장/ }).click()
+    } else {
+      await page.locator('[data-mission-id="v1900-f-belvedere-route"]').click()
+      await page.getByRole('heading', { name: '벨베데레를 연대순으로 걷기', exact: true }).waitFor()
+      assert.equal(
+        await page.locator('svg.voyage-return__loop path').getAttribute('d'),
+        'M58 18.55 A33 33 0 1 1 38 18.55',
+        'Advisor 역방향 링크도 D-018 C 심볼을 사용해야 한다'
+      )
+      if (process.env.VOYAGE_ADVISOR_SCREENSHOT_DIR) {
+        await page.screenshot({
+          path: `${process.env.VOYAGE_ADVISOR_SCREENSHOT_DIR}/advisor-mission-${scenario.width}-${scenario.theme}.png`,
+          fullPage: true
+        })
+      }
+      await page.getByRole('link', { name: /이 미션의 정류장/ }).click()
     }
-    await page.getByRole('link', { name: /이 미션의 정류장/ }).click()
 
     const returnedDetail = page.getByRole('dialog', { name: '벨베데레 상궁' })
     await returnedDetail.waitFor()

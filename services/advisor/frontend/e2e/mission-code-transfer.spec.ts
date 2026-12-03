@@ -144,6 +144,7 @@ test('받기 줄: 미션 탭 첫 화면 안, Codespaces 링크·안내 펼침, �
 
 for (const [w, h, tag] of [[375, 812, '375'], [1440, 900, '1440']] as const) {
   test(`캡처 ${tag}`, async ({ page }) => {
+    test.skip(w < 768, '모바일(767px 이하)에서는 코딩 전용 미션을 열지 않는다 — TKT-262')
     await page.setViewportSize({ width: w, height: h })
     await page.screenshot({ path: `../../../docs/tickets/captures/TKT-243/top-${tag}.png` })
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)

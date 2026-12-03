@@ -24,7 +24,8 @@ test('배우기에서 기본·비엔나 코스를 보고 12개 형식 시각표�
 })
 
 test('코딩·게임 미션에 진입하고 출발한 코스로 복귀한다', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 812 })
+  // 코딩 미션은 모바일(767px 이하)에서 열리지 않으므로 PC 폭 최소 768 에서 진입한다 (TKT-262).
+  await page.setViewportSize({ width: 768, height: 900 })
   await page.goto('/courses/vienna-1900')
 
   await page.locator('[data-mission-id="v1900-b-pigments"]').click()
@@ -37,6 +38,7 @@ test('코딩·게임 미션에 진입하고 출발한 코스로 복귀한다', a
   }).toBe(true)
   await missionReturn.click()
 
+  await page.setViewportSize({ width: 375, height: 812 })
   await page.locator('[data-mission-id="v1900-2-gold-damage"]').click()
   await expect(page).toHaveURL(/\/games\/practice\/v1900-2-gold-damage$/)
   await expect(page.getByRole('heading', { name: '금박 박락을 어디까지 손상으로 볼까' })).toBeVisible()

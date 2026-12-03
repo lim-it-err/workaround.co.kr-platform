@@ -20,7 +20,9 @@ test('375에서 부다페스트 6개 시각표와 코딩·게임·시뮬 비율�
   await expect(page).toHaveURL(/\/courses\/budapest-baths$/)
   await expect(page.getByRole('heading', { name: '부다페스트 온천 큐' })).toBeVisible()
   await expect(page.locator('[data-mission-id]')).toHaveCount(6)
-  await expect(page.locator('.format-badge.coding')).toHaveCount(3)
+  // 모바일에서는 코딩 3개가 「PC에서 열기」로 바뀐다 (TKT-262).
+  await expect(page.locator('[data-pc-only]')).toHaveCount(3)
+  await expect(page.locator('.format-badge.coding')).toHaveCount(0)
   await expect(page.locator('.format-badge.game')).toHaveCount(2)
   await expect(page.locator('.format-badge.sim')).toHaveCount(1)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)

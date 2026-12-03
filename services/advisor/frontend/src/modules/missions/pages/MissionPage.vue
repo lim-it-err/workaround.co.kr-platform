@@ -18,6 +18,7 @@ import PlannerMeetingPanel from '../components/PlannerMeetingPanel.vue'
 import PlannerReviewPanel from '../components/PlannerReviewPanel.vue'
 import NicknamePrompt from '../components/NicknamePrompt.vue'
 import ModeBadge from '../components/ModeBadge.vue'
+import { PC_ONLY_NOTICE, VOYAGE_BACK_LABEL, VOYAGE_STOPS, isDeveloperOnly, plannerModeFor, useIsMobile } from '../store/mobileEdition.js'
 import { platformHomePath } from '../../../app/platformNavigation.js'
 
 const route = useRoute()
@@ -31,10 +32,6 @@ const returnSurface = requestedReturn === '/today' || /^\/courses\/[^/]+$/.test(
 const returnLabel = window.history.state?.fromLabel
   ?? (returnSurface === '/today' ? '오늘' : '배우기')
 
-const VOYAGE_STOPS = {
-  'v1900-f-belvedere-route': 'day-6-belvedere',
-  'v1900-6-salt-mine': 'day-4-hallstatt',
-}
 const platformHome = platformHomePath(import.meta.env.BASE_URL)
 const voyageStopHref = computed(() => {
   const stopId = VOYAGE_STOPS[String(route.params.id)]
@@ -57,7 +54,20 @@ const MODE_META = {
 }
 const DIFFICULTY_LABEL = { Easy: '쉬움', Normal: '보통', Hard: '어려움' }
 const requestedMode = typeof route.query.mode === 'string' ? route.query.mode : ''
-const mode = ref(mission.value?.modes?.includes(requestedMode) ? requestedMode : 'developer')
+// 모바일(768px 미만)은 기획자 에디션이 있으면 그 모드로 고정하고 개발자 모드 선택지를 숨긴다 (TKT-262).
+const isMobile = useIsMobile()
+const mobilePlannerMode = computed(() => (isMobile.value ? plannerModeFor(mission.value) : null))
+const pcOnlyMission = computed(() => isMobile.value && isDeveloperOnly(mission.value))
+const mode = ref(
+  mobilePlannerMode.value
+  ?? (mission.value?.modes?.includes(requestedMode) ? requestedMode : 'developer'),
+)
+watch(mobilePlannerMode, (planner) => {
+  if (planner && mode.value === 'developer') mode.value = planner
+})
+const selectableModes = computed(() => (
+  mobilePlannerMode.value ? mission.value.modes.filter((m) => m !== 'developer') : (mission.value.modes ?? [])
+))
 
 // 결말 분기 상태창 메타 (grade: calm | hotfix | dawn | hidden)
 const ENDING_META = {
@@ -320,6 +330,16 @@ function submitExplanation() {
   <div v-if="mission">
     <router-link :to="returnSurface" class="back">← {{ returnLabel }}</router-link>
 
+    <section v-if="pcOnlyMission" class="pc-only-page" data-pc-only-mission>
+      <h1>{{ mission.title }}</h1>
+      <p role="status">{{ PC_ONLY_NOTICE }}</p>
+      <div class="pc-only-actions">
+        <a v-if="voyageStopHref" class="btn primary pc-only-back" :href="voyageStopHref" data-voyage-back>{{ VOYAGE_BACK_LABEL }}</a>
+        <router-link :to="returnSurface" class="btn pc-only-back" :class="{ primary: !voyageStopHref }">목록으로</router-link>
+      </div>
+    </section>
+
+    <template v-else>
     <ModeBadge />
     <div class="head">
       <div class="head-meta">
@@ -349,9 +369,9 @@ function submitExplanation() {
     </div>
 
     <!-- 기획자 모드: 같은 문제, 다른 의자 -->
-    <div v-if="mission.modes?.length > 1" class="mode-select">
+    <div v-if="selectableModes.length > 1" class="mode-select">
       <button
-        v-for="m in mission.modes"
+        v-for="m in selectableModes"
         :key="m"
         class="mode-btn"
         :class="{ active: mode === m }"
@@ -561,6 +581,7 @@ function submitExplanation() {
     </section>
     </template>
     <ChatPanel v-if="mode === 'developer'" :mission-id="mission.id" />
+    </template>
     <NicknamePrompt
       v-if="showNicknamePrompt"
       @confirmed="onNicknameConfirmed"
@@ -571,6 +592,11 @@ function submitExplanation() {
 </template>
 
 <style scoped>
+.pc-only-page { margin: 28px 0; padding: 12px 0 12px 20px; border-left: 3px solid var(--accent); }
+.pc-only-page h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; overflow-wrap: anywhere; }
+.pc-only-page p { margin: 0 0 16px; color: var(--fg); line-height: 1.6; }
+.pc-only-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.pc-only-back { display: inline-flex; min-height: 44px; align-items: center; text-decoration: none; }
 .code-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .code-head .panel-title { margin: 0; }
 .zip-note { margin: 6px 0 0; font-size: 12.5px; }

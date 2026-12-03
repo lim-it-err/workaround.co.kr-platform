@@ -71,6 +71,7 @@ test('컴파일 실패: 안내와 빌드 로그 접기', async ({ page }) => {
 
 for (const [w, h, tag] of [[375, 812, '375'], [1440, 900, '1440']] as const) {
   test(`캡처 ${tag}`, async ({ page }) => {
+    test.skip(w < 768, '모바일(767px 이하)에서는 코딩 전용 미션을 열지 않는다 — TKT-262')
     await page.route(`${RAW}**`, (route) => route.request().url().includes('result.json')
       ? route.fulfill({ contentType: 'application/json', body: JSON.stringify(RESULT) })
       : route.fulfill({ contentType: 'text/plain', body: '- 정확성 3/4\n- 가독성 4/4\n총평: 경계값을 보세요.' }))
