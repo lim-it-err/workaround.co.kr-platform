@@ -214,7 +214,7 @@ flowchart LR
     PM["PM 세션 · Claude Opus 5.5<br/>티켓 발행·판정·커밋"]
     DEV["dev 서브에이전트 · Claude Sonnet/Haiku<br/>티켓 구현 (PM 세션 안)"]
     CDX["codex-9 · GPT-6.1 Sol<br/>UX 검수·릴리스 감사·조사"]
-    WT["버전별 작업 브랜치<br/>codex/v0.x.y"]
+    WT["버전별 작업 브랜치<br/>release/vX.Y.Z"]
     PM -- "티켓 디스패치" --> DEV
     DEV --> WT
     PM -- "판정·커밋" --> WT
@@ -241,14 +241,14 @@ flowchart LR
 
 ### 세 실행 장소
 
-- **맥북** — 개발·판정·커밋이 전부 여기서 일어난다. 작업 브랜치는 버전마다 하나(`codex/v0.9.9` 처럼, `main` 에서 분기, 한 폴더에서 브랜치만 전환)이고, PM 세션(Claude Opus 5.5)이 티켓을 내고 판정·커밋하며, 구현은 PM 세션이 띄우는 dev 서브에이전트(Claude Sonnet 기본, 단순 건 Haiku 5.5)가 티켓 단위로 한다. Codex 는 `codex-9` 하나(GPT-6.1 Sol)로, 코드를 고치지 않고 UX 실화면 검수·릴리스 감사·조사 보고만 한다. 역할표는 [AGENTS.md](AGENTS.md). 카페에서는 인터넷만 있으면 GitHub·공개본·Cloudflare 작업이 되고, `.100` 은 LAN 밖이라 SSH 가 Tailscale 을 거쳐야 한다. 네트워크가 없을 때는 아래 "비행기에서" 절.
+- **맥북** — 개발·판정·커밋이 전부 여기서 일어난다. 작업 브랜치는 버전마다 하나(`release/v1.0.1` 처럼, `main` 에서 분기, 한 폴더에서 브랜치만 전환)이고, PM 세션(Claude Opus 5.5)이 티켓을 내고 판정·커밋하며, 구현은 PM 세션이 띄우는 dev 서브에이전트(Claude Sonnet 기본, 단순 건 Haiku 5.5)가 티켓 단위로 한다. Codex 는 `codex-9` 하나(GPT-6.1 Sol)로, 코드를 고치지 않고 UX 실화면 검수·릴리스 감사·조사 보고만 한다. 역할표는 [AGENTS.md](AGENTS.md). 카페에서는 인터넷만 있으면 GitHub·공개본·Cloudflare 작업이 되고, `.100` 은 LAN 밖이라 SSH 가 Tailscale 을 거쳐야 한다. 네트워크가 없을 때는 아래 "비행기에서" 절.
 - **`.100` (Windows · RTX 5070)** — 유로트럭 2(ETS2)와 자율주행 PoC(`services/ets2-adas/`)가 돈다. 코드는 두지 않는다: 맥에서 SSH 로 동기화·기동·중지·로그 수집을 하는 **배포 대상**이다(D-028). 화면 캡처·게임 입력은 로그온 세션이 필요해 작업 스케줄러 태스크로 띄운다. PoC 는 2초마다 캡처를 R2 로 밀어 올리기만 하고(아웃바운드), 외부에서 들어오는 포트는 없다. Ollama 는 gateway 뒤 내부망에만 있다.
 - **Cloudflare (v2.0.0 목표 호스팅, `workaround.co.kr`)** — 지금은 `.100` 의 Docker + Tunnel 직접 서빙 구성(D-037)까지 되어 있다. 목표 구조는 정적 프런트는 Pages, 동적 `/api/*` 는 Tunnel 로 집 서버 gateway 에 연결, 유로트럭 프레임은 R2 공개 버킷, 실시간 스트리밍이 필요해지면 Stream Live 또는 Tunnel 뒤 MediaMTX(2단계). 집 회선이 죽어도 정적 콘텐츠는 살아 있다. 전환 티켓은 TKT-085(도메인·Tunnel)·TKT-167(R2 퍼블리셔). **지금 공개본은 GitHub Pages** 다(아래 절).
 
 ### 코드 흐름
 
 ```text
-dev 서브에이전트 구현 → need_review → PM 판정(빌드·단위·E2E·실화면) → PM 커밋 → codex/vX.Y.Z push
+dev 서브에이전트 구현 → need_review → PM 판정(빌드·단위·E2E·실화면) → PM 커밋 → release/vX.Y.Z push
 → main 으로 PR → PO 머지 → Actions 가 Pages 배포 → PM 라이브 스모크 → PO 태그
 ```
 

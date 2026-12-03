@@ -139,6 +139,10 @@ jobs:
             case "$id" in ''|*[!A-Za-z0-9-]*) echo "잘못된 id 무시"; continue;; esac
             src="$RUNNER_TEMP/grade-out/$id/result.json"
             dir="labs/advisor/$id"
+            # 브랜치에 학습자가 커밋해 둔 값(심볼릭 링크 포함)을 먼저 지운다 — 이번 실행 결과만 남긴다
+            # .grade 자체가 심볼릭 링크면 링크 너머를 지우거나 쓰지 않도록 링크만 없앤다
+            if [ -L "$dir/.grade" ]; then rm -f -- "$dir/.grade"; fi
+            rm -rf -- "$dir/.grade/result.json" "$dir/.grade/review.md"
             if [ -f "$src" ] && [ ! -L "$src" ] && [ ! -L "$RUNNER_TEMP/grade-out/$id" ] && [ -d "$dir" ]; then
               mkdir -p "$dir/.grade"
               cp "$src" "$dir/.grade/result.json"
@@ -155,9 +159,17 @@ jobs:
             echo "키 없음 — 리뷰 건너뜀"
             exit 0
           fi
+          MAX_REVIEWS=3   # 한 실행에서 리뷰할 미션 수 상한
+          n=0
           while read -r id; do
             case "$id" in ''|*[!A-Za-z0-9-]*) continue;; esac
-            [ -f "labs/advisor/$id/.grade/result.json" ] || continue
+            r="labs/advisor/$id/.grade/result.json"
+            [ -f "$r" ] && [ ! -L "$r" ] || continue
+            if [ "$n" -ge "$MAX_REVIEWS" ]; then
+              echo "리뷰 상한 $MAX_REVIEWS — 나머지 건너뜀"
+              break
+            fi
+            n=$((n + 1))
             python3 tools/advisor-lab-review.py --mission-dir "labs/advisor/$id" \
               --changed-files "$RUNNER_TEMP/pub/changed.txt" || echo "$id: 리뷰 단계 오류(계속)"
           done < "$RUNNER_TEMP/pub/missions.txt"
