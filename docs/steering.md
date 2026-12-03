@@ -61,5 +61,5 @@
 
 - 버전 기준을 빌드 도구 하나에 맡기는 것은 위험하다. 이 저장소는 모노레포라서 `VERSION`, `docs/releases.md`, 티켓 메타데이터를 조합하는 편이 더 안전하다.
 - 공개 사이트 호스팅과 로컬 `localhost:7000` 프리뷰는 같은 목표가 아니다. 둘은 연결될 수 있지만 티켓은 분리해야 검토가 쉬워진다.
-- `sample-python-service` 는 지금 목적이 약하다. `v0.1.3` 준비 슬라이스에서 필수 경로에서 제거하거나 후속 서비스 계약 후보로 대체했고, 남은 참조는 레거시 설명으로만 유지한다.
+- 옛 `sample-python-service` 는 목적이 약해 `v0.1.3` 에서 필수 경로에서 뺐고, TKT-249(v0.9.7)에서 폴더째 삭제했다. 지금 서비스 목록은 `services/README.md` 와 `docs/service-policy.md` 의 「현재 서비스」 절을 본다.
 - GitHub 서버를 직접 구축하는 것은 현재 단계에서 과하다. GitHub Releases, Actions, Packages 조합으로 충분하다.

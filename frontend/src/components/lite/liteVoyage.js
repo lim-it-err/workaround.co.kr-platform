@@ -12,14 +12,14 @@ function lines(text) {
 }
 
 // 그날 줄: record 줄들, 없으면 계획 pm/am 중 있는 것.
-export function dayLines(day) {
+function dayLines(day) {
   const record = lines(day?.actual?.record ?? day?.record)
   if (record.length) return record
   const plan = day?.plan || {}
   return [plan.pm, plan.am, plan.eve].map(text => String(text || '').trim()).filter(Boolean).slice(0, 1)
 }
 
-export function dayRow(day, index) {
+function dayRow(day, index) {
   const all = dayLines(day)
   return {
     key: `day-${index}`,

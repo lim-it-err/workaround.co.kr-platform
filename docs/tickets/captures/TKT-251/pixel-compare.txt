@@ -1,0 +1,106 @@
+# TKT-251 픽셀 비교 — 삭제 전(HEAD 94deacf) vs 후, 15화면 x {1440,375} x {다크,라이트} = 60장
+# 파일 / 크기 / 차이 픽셀 (reducedMotion, Asia/Seoul)
+blog-1440-dark.png	1440x900	72
+blog-1440-light.png	1440x900	72
+blog-375-dark.png	375x812	72
+blog-375-light.png	375x812	72
+blog-district-1440-dark.png	1440x900	72
+blog-district-1440-light.png	1440x900	72
+blog-district-375-dark.png	375x812	72
+blog-district-375-light.png	375x812	72
+elevator-1440-dark.png	1440x1040	0
+elevator-1440-light.png	1440x1040	0
+elevator-375-dark.png	375x1422	0
+elevator-375-light.png	375x1422	0
+ets2-1440-dark.png	1440x942	0
+ets2-1440-light.png	1440x942	0
+ets2-375-dark.png	375x812	0
+ets2-375-light.png	375x812	0
+hall-1440-dark.png	1440x900	1921
+hall-1440-light.png	1440x900	1555
+hall-375-dark.png	375x812	2111
+hall-375-light.png	375x812	1851
+hall-lite-1440-dark.png	1440x900	6325
+hall-lite-1440-light.png	1440x900	4524
+hall-lite-375-dark.png	375x812	7490
+hall-lite-375-light.png	375x812	4593
+lite-pantry-1440-dark.png	1440x900	0
+lite-pantry-1440-light.png	1440x900	0
+lite-pantry-375-dark.png	375x812	0
+lite-pantry-375-light.png	375x812	0
+lite-voyage-1440-dark.png	1440x900	0
+lite-voyage-1440-light.png	1440x900	0
+lite-voyage-375-dark.png	375x812	0
+lite-voyage-375-light.png	375x812	0
+pantry-1440-dark.png	1440x900	0
+pantry-1440-light.png	1440x900	0
+pantry-375-dark.png	375x812	0
+pantry-375-light.png	375x812	0
+runtime-1440-dark.png	1440x900	0
+runtime-1440-light.png	1440x900	0
+runtime-375-dark.png	375x972	0
+runtime-375-light.png	375x972	0
+sim-1440-dark.png	1440x900	0
+sim-1440-light.png	1440x900	0
+sim-375-dark.png	375x1055	0
+sim-375-light.png	375x1055	0
+studio-1440-dark.png	1440x900	72
+studio-1440-light.png	1440x900	72
+studio-375-dark.png	375x812	72
+studio-375-light.png	375x812	72
+taxi-1440-dark.png	1440x1679	0
+taxi-1440-light.png	1440x1679	0
+taxi-375-dark.png	375x2824	0
+taxi-375-light.png	375x2824	0
+voyage-1440-dark.png	1440x1881	0
+voyage-1440-light.png	1440x1881	0
+voyage-375-dark.png	375x2422	0
+voyage-375-light.png	375x2422	0
+work-1440-dark.png	1440x2912	0
+work-1440-light.png	1440x2912	0
+work-375-dark.png	375x1813	0
+work-375-light.png	375x1813	0
+
+# 시계 고정(setFixedTime) 재촬영 — 노이즈 기준(전 vs 전 재촬영) / 전 vs 후, hall·lite hall 만 차이
+NOISE
+blog-1440-dark.png	1440x900	0	1000000000,1000000000,-1,-1
+blog-1440-light.png	1440x900	0	1000000000,1000000000,-1,-1
+blog-375-dark.png	375x812	0	1000000000,1000000000,-1,-1
+blog-375-light.png	375x812	0	1000000000,1000000000,-1,-1
+blog-district-1440-dark.png	1440x900	0	1000000000,1000000000,-1,-1
+blog-district-1440-light.png	1440x900	0	1000000000,1000000000,-1,-1
+blog-district-375-dark.png	375x812	0	1000000000,1000000000,-1,-1
+blog-district-375-light.png	375x812	0	1000000000,1000000000,-1,-1
+hall-1440-dark.png	1440x900	2177	110,542,350,556
+hall-1440-light.png	1440x900	1989	110,542,345,556
+hall-375-dark.png	375x812	2156	76,479,316,493
+hall-375-light.png	375x812	1981	76,479,303,493
+hall-lite-1440-dark.png	1440x900	5190	105,538,354,561
+hall-lite-1440-light.png	1440x900	4649	106,538,341,561
+hall-lite-375-dark.png	375x812	5263	72,474,328,498
+hall-lite-375-light.png	375x812	4718	72,474,307,498
+studio-1440-dark.png	1440x900	0	1000000000,1000000000,-1,-1
+studio-1440-light.png	1440x900	0	1000000000,1000000000,-1,-1
+studio-375-dark.png	375x812	0	1000000000,1000000000,-1,-1
+studio-375-light.png	375x812	0	1000000000,1000000000,-1,-1
+AFTER
+blog-1440-dark.png	1440x900	0	1000000000,1000000000,-1,-1
+blog-1440-light.png	1440x900	0	1000000000,1000000000,-1,-1
+blog-375-dark.png	375x812	0	1000000000,1000000000,-1,-1
+blog-375-light.png	375x812	0	1000000000,1000000000,-1,-1
+blog-district-1440-dark.png	1440x900	0	1000000000,1000000000,-1,-1
+blog-district-1440-light.png	1440x900	0	1000000000,1000000000,-1,-1
+blog-district-375-dark.png	375x812	0	1000000000,1000000000,-1,-1
+blog-district-375-light.png	375x812	0	1000000000,1000000000,-1,-1
+hall-1440-dark.png	1440x900	2339	110,542,367,556
+hall-1440-light.png	1440x900	2222	110,542,367,556
+hall-375-dark.png	375x812	2156	76,479,316,493
+hall-375-light.png	375x812	1904	76,479,303,493
+hall-lite-1440-dark.png	1440x900	5073	105,537,354,561
+hall-lite-1440-light.png	1440x900	5354	106,537,375,561
+hall-lite-375-dark.png	375x812	5579	72,474,341,498
+hall-lite-375-light.png	375x812	3640	71,474,251,498
+studio-1440-dark.png	1440x900	0	1000000000,1000000000,-1,-1
+studio-1440-light.png	1440x900	0	1000000000,1000000000,-1,-1
+studio-375-dark.png	375x812	0	1000000000,1000000000,-1,-1
+studio-375-light.png	375x812	0	1000000000,1000000000,-1,-1

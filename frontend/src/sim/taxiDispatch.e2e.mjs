@@ -104,7 +104,7 @@ for (const theme of ['dark', 'light']) {
         document.querySelector('.page-scroller').scrollTo({ top: 0, behavior: 'instant' })
       })
       await screenshot(page, `taxi-${theme}-${width}`)
-      await page.getByRole('button', { name: '미스터리 트레인으로 돌아가기', exact: true }).click()
+      await page.getByRole('button', { name: '격납고로 돌아가기', exact: true }).click()
       await page.locator('.tone-sim-page').waitFor()
       assert.equal(await page.locator('.tone-sim-page .tone-page-hero').count(), 1)
       assert.ok(await page.locator('.tone-sim-page .tone-service-row').count() > 0)

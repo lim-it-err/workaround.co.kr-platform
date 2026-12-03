@@ -3,7 +3,7 @@ import { PANTRY_SETS, PANTRY_TAG_GROUPS, filterSetsByTags, findDish, nearestSetF
 // TKT-231: lite 자취 밥상 — 질문 세 개의 답(태그)으로 한 상 세트를 무작위로 고른다.
 // 순수 함수만 둔다. 난수 함수는 인자로 받아 테스트에서 고정할 수 있다.
 
-export const ANY_LABEL = '상관없음'
+const ANY_LABEL = '상관없음'
 const OCCASION_TAGS = ['평일', '주말', '야식', '해장', '한잔']
 
 function groupTags(id) {

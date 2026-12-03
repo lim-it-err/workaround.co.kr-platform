@@ -51,12 +51,13 @@ Spring Boot는 게이트웨이에 사용하고, 필요하면 서브서비스에�
 
 서비스는 Ollama에 직접 의존하면 안 된다. LLM 작업은 워커/티켓 경로 또는 게이트웨이 정책 엔드포인트를 통해 처리해야 하며, 그래야 RTX5070 다운타임을 플랫폼이 흡수할 수 있다.
 
-## 초기 예시 서비스
+## 현재 서비스 (`services/`, 2026-11-29)
 
-초기 MVP 예시 서비스 또는 후속 서비스 계약 후보는 아래처럼 잡을 수 있다.
+- `services/advisor/` — Developer Advisor. Vue 프런트(`frontend/`, Pages `/advisor/` 로 정적 빌드)와 Java 21 백엔드(`service/`, 로컬 모드 전용 — D-039·D-041).
+- `services/arcade/whitechapel/` — 화이트채플 추리 게임(순수 JS). 편입 예정(TKT-078·107, v1.x 후보).
+- `services/elevator-service/` — 엘리베이터 시뮬 서비스(Python, Dockerfile 포함).
+- `services/ets2-adas/` — 유로트럭 2 주행 보조 PoC. `.100` 에서 실행하는 배포 대상(D-028).
+- `services/public-site/` — 공개 소개 페이지 정적 서비스.
+- `services/sample-spring-service/` — 플랫폼 계약 예시(Spring Boot).
 
-- `services/elevator-service/`
-
-이 예시는 실제 비즈니스 기능보다 언어 독립성과 Docker 격리를 증명하는 것이 목적이다. 엘리베이터 시뮬레이터 본 구현은 `v0.3.0` 후보로 둔다.
-
-`sample-python-service` 는 필수 기준이 아니며, `v0.1.3` 준비 슬라이스에서 필수 경로에서 제거하거나 후속 서비스 계약 후보로 대체하는 쪽을 기본으로 본다.
+예시 서비스(`elevator-service`·`sample-spring-service`)는 실제 비즈니스 기능보다 언어 독립성과 Docker 격리를 증명하는 것이 목적이다. 옛 `sample-python-service` 는 TKT-249(v0.9.7)에서 삭제됐다.

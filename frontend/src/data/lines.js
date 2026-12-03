@@ -76,7 +76,7 @@ export const JUNCTION_LINES = [
     nameKo: '실험선',
     colorToken: 'junction-lab',
     textColorToken: 'line-d-text',
-    order: 'Advisor → 미스터리 트레인 → 발견 → 자취 밥상',
+    order: 'Advisor → 격납고 → 발견 → 자취 밥상',
     label: { x: 612, y: 104, anchor: 'start' },
     paths: [
       'M360 360 L607.5 112.5',
@@ -101,8 +101,8 @@ export const JUNCTION_LINES = [
       },
       {
         code: 'S',
-        nameKo: '미스터리 트레인',
-        mapName: '미스터리 트레인',
+        nameKo: '격납고',
+        mapName: '격납고',
         lineClass: 'line-s',
         page: 'simhub',
         status: '격납고',

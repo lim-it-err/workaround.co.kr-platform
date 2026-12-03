@@ -131,6 +131,50 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual([r.rsplit("/", 1)[1] for r, _ in files], ["C.java"])
         self.assertNotIn("SECRET", "".join(t for _, t in files))
 
+    def _assert_skipped(self, d):
+        def boom(*a, **k):
+            raise AssertionError("API 호출 금지")
+        os.environ["ANTHROPIC_API_KEY"] = "fake-test-key"
+        self.addCleanup(os.environ.pop, "ANTHROPIC_API_KEY", None)
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(review.main(["--mission-dir", d, "--changed-files", self.changed], opener=boom), 0)
+        self.assertIn("리뷰 건너뜀: 안전하지 않은 경로", buf.getvalue())
+        self.assertFalse(os.path.exists(os.path.join(d, ".grade", "review.md")))
+
+    def test_mission_json_symlink_skipped(self):
+        outside = os.path.join(self.tmp.name, "outside.json")
+        json.dump(dict(META, title="LEAK"), open(outside, "w"))
+        mj = os.path.join(self.dir, ".advisor", "mission.json")
+        os.remove(mj)
+        os.symlink(outside, mj)
+        self._assert_skipped(self.dir)
+
+    def test_grade_dir_symlink_skipped(self):
+        outside = os.path.join(self.tmp.name, "outgrade")
+        os.makedirs(outside)
+        json.dump({"tests": 1}, open(os.path.join(outside, "result.json"), "w"))
+        import shutil
+        shutil.rmtree(os.path.join(self.dir, ".grade"))
+        os.symlink(outside, os.path.join(self.dir, ".grade"))
+        self._assert_skipped(self.dir)
+
+    def test_id_mismatch_skipped(self):
+        mj = os.path.join(self.dir, ".advisor", "mission.json")
+        json.dump(dict(META, id="other-id"), open(mj, "w"))
+        self._assert_skipped(self.dir)
+        json.dump(dict(META, id="m_01"), open(mj, "w"))
+        self._assert_skipped(self.dir)
+
+    def test_oversize_and_mission_dir_symlink_skipped(self):
+        rj = os.path.join(self.dir, ".grade", "result.json")
+        with open(rj, "w") as f:
+            f.write(" " * (1024 * 1024 + 1))
+        self._assert_skipped(self.dir)
+        link = os.path.join(self.tmp.name, "link-m-01")
+        os.symlink(self.dir, link)
+        self._assert_skipped(link)
+
     def test_dry_run_makes_no_call_and_needs_no_key(self):
         def boom(*a, **k):
             raise AssertionError("네트워크 호출 금지")
@@ -141,7 +185,7 @@ class ReviewTest(unittest.TestCase):
         out = buf.getvalue()
         self.assertIn("프롬프트 길이:", out)
         self.assertIn("A.java", out)
-        self.assertIn("claude-opus-5-5", out)
+        self.assertIn("claude-haiku-5-5", out)
         self.assertFalse(os.path.exists(os.path.join(self.dir, ".grade", "review.md")))
 
     def test_no_key_skips(self):

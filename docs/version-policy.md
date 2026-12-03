@@ -66,7 +66,7 @@
 - `v0.4.0` 티켓은 Work Manager 메뉴, Jira 스타일 보드, `Backlog/Ready/Started/Need Review/Finished` 시각 흐름, 티켓 상세 패널, 티켓 이동/실행 브리지, command 비밀번호 게이트, 활동 로그 피드, 메타데이터 편집, Main page 라우팅, 다크모드, 테스트/CI/커버리지, PR 버전 가드로 쪼갠다.
 - 버전이 붙는 PR 은 제목 또는 본문 첫머리에 대상 버전(`v0.4.0` 같은 SemVer 또는 `infra`/`chore`)을 반드시 드러내야 한다.
 - 저장소 기본 PR 형식은 `.github/pull_request_template.md` 를 따르고, PR 제목은 `[v0.4.0]`, `[infra]`, `[chore]` 같은 prefix 로 시작한다.
-- `tools/check-pr-version-metadata.ps1` 와 `.github/workflows/pr-version-guard.yml` 은 제목 prefix, 본문의 `Target Version`, `Feature Theme`, one-version-one-feature 체크리스트를 함께 검증한다.
+- `tools/check-pr-version-metadata.mjs` 와 `.github/workflows/pr-version-guard.yml` 은 제목 prefix, 본문의 `Target Version`, `Feature Theme`, one-version-one-feature 체크리스트를 함께 검증한다.
 - `v0.5.0` 티켓은 다양한 시뮬 포털 진입점, 택시 시뮬레이터 코어, 차량 투입 패널티와 처리시간 중심 보상, Work Manager worker 가시화, 우선순위 반응 실행, DB 전환으로 쪼갠다.
 - `v0.5.1` 티켓은 사람 피드백 수집과 자동 학습 운영을 따로 둔다.
 - `v0.6.0` 티켓은 블로그 허브, 글쓰기 스튜디오, Markdown 저장 계약과 렌더링 파이프라인으로 쪼갠다.

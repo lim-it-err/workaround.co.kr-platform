@@ -74,10 +74,10 @@ GitHub Packages 는 패키지와 컨테이너 이미지를 저장하는 선택�
 현재 채운 것:
 
 - `.github/pull_request_template.md`
-- `tools/check-pr-version-metadata.ps1`
+- `tools/check-pr-version-metadata.mjs`
 - `.github/workflows/pr-version-guard.yml`
 - `pr-version-guard.yml` 은 PR 제목 prefix 와 본문의 `Target Version`, `Feature Theme`, one-version-one-feature 체크리스트를 검증한다.
-- 로컬에서도 `powershell -ExecutionPolicy Bypass -File .\tools\check-pr-version-metadata.ps1 -Title "[v0.4.0] ..." -Body "<PR body>"` 형태로 같은 규칙을 재현할 수 있다.
+- 로컬에서도 `node tools/check-pr-version-metadata.mjs --title "[v0.4.0] ..." --body "<PR body>"`(또는 환경변수 `PR_TITLE`·`PR_BODY`) 형태로 같은 규칙을 재현할 수 있다.
 
 위 세 항목은 `TKT-037` 로 보강했고, 나머지 두 항목은 `infra` 후속 보강 포인트로 남긴다.
 

@@ -74,6 +74,8 @@ export ANTHROPIC_API_KEY=...   # 이 터미널에서만. 파일에 저장하지 
 ./local.sh stop         # 터미널을 닫았거나 백그라운드로 띄웠을 때 — 다른 셸에서 백엔드·프런트 정리
 ```
 
+`local.sh` 는 프런트를 `--base /advisor/` 로 띄운다(Pages 와 같은 주소). 열 주소는 <http://127.0.0.1:5173/advisor/>이고, 메인(`tools/local-start.sh all`)과 함께면 <http://127.0.0.1:7000/advisor/> 로도 열린다(메인 vite 가 프록시, CORS 기본값에 7000·7001 포함). 상단 「환승 홀」은 `/`(메인)로 간다. `npm run dev` 만 직접 띄우면 base `/` 그대로(playwright 전제).
+
 판별은 화면 진입 시 `VITE_ADVISOR_API` 오리진의 `/health`(`profile`: mock|claude|ollama)를 1.5초 안에 조회한 결과다(이후 탭이 보일 때 60초마다). 나중에 Cloudflare Worker 가 생기면 배포 빌드의 `VITE_ADVISOR_API` 만 그 주소로 바꾸면 배포 버전도 LLM 모드가 된다(별도 티켓).
 
 ### 기내 오프라인 실행

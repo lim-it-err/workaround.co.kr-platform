@@ -80,7 +80,7 @@ UI/UX 작업에서는 디자이너 역할과 명확히 분리해 움직인다. �
 - PR 본문 초안에는 요약, 변경 범위, 검증 결과, 미검증 항목, 릴리스 포함 여부를 적는다.
 - 저장소 기본 템플릿은 `.github/pull_request_template.md` 이며, PR 제목은 `[v0.4.0]`, `[infra]`, `[chore]` 같은 대상 버전 prefix 로 시작한다.
 - PR 본문은 `Target Version`, `Feature Theme`, one-version-one-feature 체크리스트를 채운 상태를 기본으로 본다.
-- 오케스트레이터는 PR 초안을 만들기 전에 `tools/check-pr-version-metadata.ps1` 기준을 먼저 통과시키고, 원격에서는 `.github/workflows/pr-version-guard.yml` 이 같은 규칙을 다시 확인한다.
+- 오케스트레이터는 PR 초안을 만들기 전에 `tools/check-pr-version-metadata.mjs` 기준을 먼저 통과시키고, 원격에서는 `.github/workflows/pr-version-guard.yml` 이 같은 규칙을 다시 확인한다.
 - 검증이 부족하면 PR 을 ready 로 열지 않고 draft 후보로 둔다.
 - 로컬 `git` 이 없거나 브랜치 push 가 불가능하면, 티켓의 `PR 준비 메모` 에 제목과 본문 초안을 남긴다.
 - Java/Maven, 브라우저, Docker 처럼 환경 문제로 빠진 검증은 숨기지 않고 체크박스에 남긴다.

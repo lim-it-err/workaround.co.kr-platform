@@ -12,10 +12,18 @@ import urllib.request
 
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2026-10-21"
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "claude-haiku-5-5"
 MAX_TOKENS = 8000
 CODE_BUDGET = 60 * 1024  # 코드 합계 상한(바이트)
 TIMEOUT = 300
+MISSION_MAX = 256 * 1024  # mission.json 크기 상한
+RESULT_MAX = 1024 * 1024  # result.json 크기 상한
+ID_CHARS = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-")
+UNSAFE = "리뷰 건너뜀: 안전하지 않은 경로"
+
+
+class Unsafe(Exception):
+    pass
 
 SYSTEM = (
     "당신은 Java 실습 과제의 코드 리뷰어입니다. 한국어로 답합니다. "
@@ -28,6 +36,35 @@ SYSTEM = (
 def read_text(path):
     with open(path, encoding="utf-8", errors="replace") as f:
         return f.read()
+
+
+def safe_json(mission_dir, sub, name, limit, required):
+    """mission_dir/<sub>/<name> 을 JSON 으로 읽는다. 학습자가 만든 값이므로 믿지 않는다:
+    mission_dir·<sub>·파일 자체가 심볼릭 링크면, realpath 가 mission_dir 밖이면, 크기 상한을 넘으면 Unsafe.
+    파일이 없으면 required 가 아닐 때 None."""
+    if os.path.islink(mission_dir):
+        raise Unsafe()
+    sub_path = os.path.join(mission_dir, sub)
+    path = os.path.join(sub_path, name)
+    if os.path.islink(sub_path) or os.path.islink(path):
+        raise Unsafe()
+    if not os.path.exists(path):
+        if required:
+            raise Unsafe()
+        return None
+    root = os.path.realpath(mission_dir)
+    real = os.path.realpath(path)
+    try:
+        if os.path.commonpath([root, real]) != root:
+            raise Unsafe()
+    except ValueError:
+        raise Unsafe()
+    if not os.path.isfile(real) or os.path.getsize(real) > limit:
+        raise Unsafe()
+    try:
+        return json.loads(read_text(real))
+    except ValueError:
+        raise Unsafe()
 
 
 def safe_main_file(mission_dir, mission_id, rel):
@@ -132,10 +169,17 @@ def main(argv=None, opener=urllib.request.urlopen):
     p.add_argument("--dry-run", action="store_true", help="API 를 부르지 않고 프롬프트 길이·파일 목록만 출력")
     a = p.parse_args(argv)
 
-    meta = json.loads(read_text(os.path.join(a.mission_dir, ".advisor", "mission.json")))
-    mission_id = meta["id"]
-    result_path = os.path.join(a.mission_dir, ".grade", "result.json")
-    result = json.loads(read_text(result_path)) if os.path.isfile(result_path) else None
+    try:
+        meta = safe_json(a.mission_dir, ".advisor", "mission.json", MISSION_MAX, True)
+        mission_id = meta.get("id") if isinstance(meta, dict) else None
+        if (not isinstance(mission_id, str) or not mission_id
+                or mission_id != os.path.basename(os.path.normpath(a.mission_dir))
+                or any(c not in ID_CHARS for c in mission_id)):
+            raise Unsafe()
+        result = safe_json(a.mission_dir, ".grade", "result.json", RESULT_MAX, False)
+    except Unsafe:
+        print(UNSAFE)
+        return 0
     if a.changed_files:
         changed = read_text(a.changed_files).splitlines()
     else:

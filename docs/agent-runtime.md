@@ -73,7 +73,7 @@ Discord -> Claude Code Channel -> docs/tickets/inbox/claude -> Codex timer -> ba
 - Codex 번들 런타임은 worker 가 현재 세션에서 재현과 smoke 검증을 이어가기 위한 보조 런타임이다.
 - 프런트엔드의 정식 로컬 기준선은 Windows x64 `Node.js 22 LTS` 와 함께 설치되는 `npm`, `npx` 가 PATH 에 잡힌 상태다.
 - 표준 프런트엔드 절차는 `frontend/` 에서 `npm install`, `npm run dev -- --host 0.0.0.0 --port 7000`, `npm run build` 순서를 따른다.
-- 저장소의 `tools/run-frontend-install.ps1`, `tools/run-frontend-dev.ps1`, `tools/run-frontend-build.ps1` 는 이 정식 기준선을 우선 호출하는 wrapper 다.
+- 로컬 기동·중지는 `tools/local-start.sh` / `tools/local-stop.sh`, 프런트 빌드는 `npm --prefix frontend run build` 를 쓴다(맥 기준).
 - `tools/local-node/node.exe`, Codex 번들 Node, `frontend/node_modules/vite/bin/vite.js` 직접 실행 경로는 PATH 에 `npm` 이 없는 세션의 임시 fallback 일 뿐이며, 새 의존성 설치 기준선으로 취급하지 않는다.
 
 ## 기대 효과

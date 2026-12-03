@@ -1,68 +1,47 @@
-﻿문서 상태: 작성완료
+문서 상태: 작성완료
 
 # 티켓 보드
 
-> **PM 일괄 레인 배정 (2026-08-17)**: backlog 구 티켓에 `[FE][BE][INFRA][SIM]` 태그와 착수 판정을 PM 이 일괄 부여했다. 티켓 파일 메타데이터 갱신은 착수 시점에 구현자가 상태 전환과 함께 수행한다 (보드=인덱스, 파일=진실 원칙의 한시적 예외 — 감사팀 참고).
-
 ## Backlog
 
-- `TKT-217` `P2` `v0.10.0` `backlog` `[FE]` 격납고 「차선변경 시뮬」 — lane_change_sumo 재생 플레이어 (Q-026 대기)
+> **D-045 v1.0 정리 (2026-11-29)**: v1.0.0 = 정적 공개본 완성판. 배포 파이프라인 = **v2.0.0**, 동적 기능 = **v2.1**, Work Manager 백엔드 = **v2.2**(구 v1.0/v1.1/v1.2 를 한 칸씩). 낡은 티켓 15건은 「폐기」로 finished 폴더에 옮겼다(아래 Finished 의 Closed 목록). 상태의 진실은 티켓 파일, 목표 버전은 이 표기가 우선한다.
 
-- `TKT-198` `v1.0+` `pantry` `backlog` `[FE]` 밥상 조합 판정 다양화 — 어울리지 않아요·아직 없어요·조건 많아요
-- `TKT-199` `v1.0+` `pantry` `backlog` `[INFRA]` 밥상 주인장 요청 — 엣지 저장(선택형)·집계 (filedb 원본 비권고)
 
-- `TKT-192` `P2` `llm` `backlog` `[BE]` Advisor claude 프로필 → llm-gate 경유, 키 제거 (D-032)
-- `TKT-193` `P2` `llm` `backlog` `[INFRA]` 일일 배치(Batch API) 사전 생성 (D-032)
-- `TKT-194` `P2` `llm` `backlog` `[FE]` LLM 화면 3상태 공용 컴포넌트 (D-032)
+- `TKT-217` `P2` `v1.x` `backlog` `[FE]` 격납고 「차선변경 시뮬」 — lane_change_sumo 재생 플레이어 (Q-026 대기)
+- `TKT-028` `P3` `v1.x` `backlog` `[FE]` Flash Game 공간과 Ruffle 기반 SWF 플레이어 통합
+- `TKT-029` `P3` `v1.x` `backlog` `[PM]` Flash Game 카탈로그와 합법 반입 기준
 
-- `TKT-175` `P2` `ets2` `backlog` `[INFRA]` 개발자 페이지 LAN 프록시 `/api/ets2/*` (SSH 포워드 대안 뒤)
-- `TKT-171` `P2` `ets2` `backlog` `[INFRA]` 유로트럭 실시간 스트리밍 MediaMTX WebRTC — 085 Tunnel 뒤
+- `TKT-068` `P2` `v2.0.0` `backlog` `[INFRA]` RTX5070 Ollama 실제 구동 + 게이트웨이 연결 검증
+- `TKT-194` `P2` `v2.0.0` `backlog` `[FE]` LLM 화면 3상태 공용 컴포넌트 (D-032)
+- `TKT-175` `P2` `v2.0.0` `backlog` `[INFRA]` 개발자 페이지 LAN 프록시 `/api/ets2/*`
 
-- `TKT-010` `P1` `v0.1.2` `진행 불가` 빌드 툴 기준선 이후 런타임 정렬
-- `TKT-012` `P1` `v0.2.1` `진행 가능` `[BE]` 테스트 코드 확장과 커버리지 측정 기반 (PM 게이트 해제 2026-08-17)
-- `TKT-011` `P2` `v0.3.0` `진행 가능` 엘리베이터 시뮬레이터 통합 프리뷰 연결
-- `TKT-021` `P2` `v0.3.0` `진행 가능` 23층 다중 엘리베이터 dispatch loop
-- `TKT-035` `P1` `v0.3.0` `진행 가능` 엘리베이터 실시간 수요 분포와 연속 이동 루프
-- `TKT-058` `P1` `v0.3.2` `보류` 엘리베이터 코어 수정 [QA] — TKT-083 원점 재설계에 흡수 예정, 착수 금지
-- `TKT-059` `P2` `v0.3.2` `보류` 엘리베이터 모션 수정 [QA] — TKT-083 에 흡수 예정, 착수 금지
-- `TKT-062` `P2` `v0.4.1` `blocked/진행 불가` `[FE]` Work Manager 전이 흐름 — gateway 수정 범위 재배정 + UI 전이 계약 PM 결정 대기
-- `TKT-063` `P2` `v0.4.1` `진행 가능` `[BE]` Work Manager 저장소 정합(persistence/감사/seed/gate) [QA]
-- `TKT-064` `P2` `v0.4.1` `진행 가능` `[BE]` Work Manager 동시성 + 테스트 보강 [QA]
-- `TKT-043` `P2` `v0.5.0` `v0.5.0 진행 시 가능` Work Manager DB 저장소 전환과 감사 로그
-- `TKT-026` `P2` `v0.5.1` `v0.5.1 진행 시 가능` 택시 시뮬레이터 피드백/자동 학습 루프
-- `TKT-053` `P2` `v0.6.0` `진행 가능` `[BE]` 블로그 이미지 업로드와 미디어 자산 처리 (PM 게이트 해제)
-- `TKT-093` `P2` `v0.8.0` `backlog` `[INFRA]` 블로그 댓글 Remark42 (로그인 기반 — PO 확정, 085 뒤)
-- `TKT-086` `P2` `v0.8.0` `backlog` `[BE]` 플랫폼 챗봇 — gateway 경유 Ollama 질의 (D-009, TKT-068 선행)
-- `TKT-028` `P1` `v0.7.0` `v0.7.0 진행 시 가능` Flash Game 공간과 Ruffle 기반 SWF 플레이어 통합
-- `TKT-029` `P1` `v0.7.0` `v0.7.0 진행 시 가능` Flash Game 카탈로그와 합법 반입 기준
-- `TKT-065` `P2` `v0.8.0` `v0.8.0 진행 시 가능` 발견 정거장 UI + 정적 주제 데이터 (depth 0~1)
-- `TKT-066` `P2` `v0.8.0` `v0.8.0 진행 시 가능` 발견 노선 depth 2~3 확장 API + 캐싱
-- `TKT-067` `P2` `v0.9.0` `v0.9.0 진행 시 가능` 취향 노선 - 10선택 규칙 기반 와인/커피 추천
-- `TKT-068` `P2` `infra` `진행 가능` `[INFRA]` RTX5070 Ollama 실제 구동 + 게이트웨이 연결 검증 (하드웨어 단계는 PO 협조 항목으로 분리 기록)
-- `TKT-074` `P1` `chore` `blocked/진행 불가` `[SIM]` S4 택시 지도 — 보드 SIM 배정과 PM 직접 수행 기록 충돌, 택시 단독 범위·5개 페이지 완료 기준 정렬 PM 대기 (스펙: `design/sim-taxi-spec.md`)
+- `TKT-192` `P2` `v2.1` `backlog` `[BE]` Advisor claude 프로필 → llm-gate 경유, 키 제거 (D-032)
+- `TKT-193` `P2` `v2.1` `backlog` `[INFRA]` 일일 배치(Batch API) 사전 생성 (D-032)
+- `TKT-171` `P2` `v2.1` `backlog` `[INFRA]` 유로트럭 실시간 스트리밍 MediaMTX WebRTC — 085 Tunnel 뒤
+- `TKT-086` `P3` `v2.1` `backlog` `[BE]` 플랫폼 챗봇 — gateway 경유 Ollama 질의 (D-009, 068 선행, 위치 재검토)
+- `TKT-198` `P3` `v2.1` `backlog` `[FE]` 밥상 조합 판정 다양화 — 어울리지 않아요·아직 없어요·조건 많아요
+- `TKT-199` `P3` `v2.1` `backlog` `[INFRA]` 밥상 주인장 요청 — 엣지 저장(선택형)·집계
+- `TKT-204` `P3` `v2.x` `backlog` `[INFRA]` 유로트럭 MCP 서버 (선택 기능)
+
+- `TKT-062` `P2` `v2.2` `backlog` `[FE]` Work Manager 전이 흐름
+- `TKT-063` `P2` `v2.2` `backlog` `[BE]` Work Manager 저장소 정합(persistence/감사/seed/gate)
+- `TKT-064` `P2` `v2.2` `backlog` `[BE]` Work Manager 동시성 + 테스트 보강
+- `TKT-043` `P2` `v2.2` `backlog` `[BE]` Work Manager DB 저장소 전환과 감사 로그
+
+- `TKT-053` `P3` `블로그 복귀 시` `backlog` `[BE]` 블로그 이미지 업로드와 미디어 자산 처리 (D-031 블로그 운행 중단)
+- `TKT-093` `P3` `블로그 복귀 시` `backlog` `[INFRA]` 블로그 댓글 Remark42 (D-031 블로그 운행 중단)
 
 ## Ready
 
-
-
-> **브랜치 안내 (D-002 개정·D-027, 2026-09-28)**: 트렁크 = `main`(v0.7.0 승격 완료). 작업 브랜치 = **`codex/v0.8.0-live`**. `codex/v0.7.0-tone`·`codex/v0.6.0-line` 은 동결.
-
-- `TKT-191` `P1` `llm` `ready` `[INFRA]` LLM 게이트 Worker 골격 — DRY_RUN·실키 없음 (D-032 확정 뒤 디스패치)
-
-- `TKT-167` `P1` `ets2` `ready` `[INFRA]` 유로트럭 PoC 편입 마감 + 배포/운용 스크립트(SSH→.100) + R2 퍼블리셔(DRY_RUN) — codex-2
-- `TKT-115` `P2` `infra` `ready` `[INFRA]` Pages `/next/` 미리보기 — 톤 브랜치 동봉 배포 (09-15 P2 하향, U-38)
-- `TKT-107` `P1` `v0.7.0` `ready` `[FE]` 격납고에 화이트채플 캐비닛 — 078 need_review 후 착수
-- `TKT-078` `P1` `v0.7.0` `ready` `[INFRA]` 화이트채플 Pages 편입 — prepare-github-pages 병합 (09-15 승격, Pages 우선)
-- `TKT-161` `P2` `tone` `ready` `[UX]` 접근성 검수 — VoiceOver·키보드 (codex-8)
-- `TKT-092` `P3` `v0.4.1` `ready` `[BE]` Work Manager 반려 전이 API (09-15 승격)
-
-- `TKT-099` `P1` `advisor` `대기` `[PM]` Advisor 글쓰기 UX 전면 개선 — PM 실사용 관찰 후 상세화 (PO: "매우 불편")
+- `TKT-191` `P1` `v2.0.0` `ready` `[INFRA]` LLM 게이트 Worker 골격 — DRY_RUN·실키 없음 (D-032 확정 뒤 디스패치)
+- `TKT-167` `P1` `v2.0.0` `ready` `[INFRA]` 유로트럭 PoC 편입 마감 + 배포/운용 스크립트(SSH→.100) + R2 퍼블리셔(DRY_RUN)
+- `TKT-078` `P2` `v1.x` `ready` `[INFRA]` 화이트채플 Pages 편입 — prepare-github-pages 병합
+- `TKT-107` `P2` `v1.x` `ready` `[FE]` 격납고에 화이트채플 캐비닛 — 078 뒤
+- `TKT-092` `P2` `v2.2` `ready` `[BE]` Work Manager 반려 전이 API
 
 ## Started
 
-- `TKT-087` `P1` `v0.7.0` `blocked` `[BE]` advisor Haiku provider 구현·계약 테스트 완료 — PO 키 주입 실 full cycle 대기
-- `TKT-085` `P1` `infra` `blocked` `[INFRA]` Pages+Tunnel 구현·정적 검증 완료 — daemon 정상, Docker Desktop VM의 registry pull 시간 초과로 cloudflared+gateway 컨테이너 게이트 대기
-- `TKT-018` `P1` `v0.2.0` `진행 가능` 릴리스 후보 검증과 PR 수용 게이트
+- `TKT-085` `P1` `v2.0.0` `blocked` `[INFRA]` Cloudflare 도메인 — Tunnel 직접 서빙은 TKT-220·222(D-037)로 끝남. 남은 범위 = 도메인 이전(Q-022)
 
 ## Need Review
 
@@ -72,6 +51,22 @@
 
 ## Finished
 
+- `TKT-259` `[INFRA]` Advisor 실습 채점 악성 입력 보강 — 심볼릭 링크·묵은 결과·리뷰 3개 상한 — r1 통과 (2026-12-03, v1.0.1, Sonnet 5.5)
+- `TKT-258` `[INFRA]` Advisor 실습 리뷰 기본 모델 Opus → Haiku — r2 통과 (2026-12-03, v1.0.1, Haiku)
+- `TKT-257` `[INFRA]` v1.0 점검 — 보안 보강 · Vue 3.5.46 · Spring Boot 3.5.16 (audit 0) — r1 통과 (2026-11-29, v1.0.0, Sonnet 5.5)
+- `TKT-256` `[FE]` v1.0 점검 — 격납고 이름 통일 · 공개본 로컬 전용 카드 숨김 — r1 통과 (2026-11-29, v1.0.0, Sonnet 5.5)
+> **Closed (폐기, D-045 2026-11-29)** — 파일은 finished 폴더, 메타 상태 `폐기`: TKT-010 · 011 · 012 · 018 · 021 · 026 · 035 · 058 · 059 · 065 · 066 · 067 · 074 · 087 · 115. TKT-099(Advisor 글쓰기 UX)는 티켓 파일 없이 보드에만 있던 항목이라 Advisor 재설계(v0.9.x)로 닫음.
+> 폴더만 어긋나 있던 finished: TKT-084 · 095 · 096, 감사 완료로 finished: TKT-161.
+
+- `TKT-255` `[FE]` 일일 5지 개통 — 하루 5문제·둘 중 하나·200문제 40일 순환 — r1 통과 (2026-11-29, v0.9.9, Sonnet 5.5)
+- `TKT-254` `[BE]` 게이트웨이 하드코딩 폴백 보드 삭제 — board.md 없으면 빈 보드 — r1 통과 (2026-11-29, v0.9.8, Haiku 5.5)
+- `TKT-247` `[FE]` Advisor 셸 v0.9 모선 테마(검은 바탕·프레임·line-d 상단바, 라이트 테마 제거) — r1 통과 (2026-11-28, v0.9.6, Sonnet 5.5)
+- `TKT-248` `[INFRA]` 로컬에서도 7000/advisor/ 로 Advisor 열기 (메인 dev 프록시) — r1 통과 (2026-11-29, v0.9.7, Sonnet 5.5)
+- `TKT-249` `[FE]` 안 쓰는 프런트 파일·빌드 산출물·옛 샘플 서비스 삭제 — r1 통과 (2026-11-29, v0.9.7, Sonnet 5.5)
+- `TKT-250` `[INFRA]` Windows 전용 스크립트 정리 + 로컬 실행 문서 맥 기준 — r1 통과 (2026-11-29, v0.9.7, Sonnet 5.5)
+- `TKT-251` `[FE]` styles.css 미사용 규칙 삭제 + 토큰 한 곳 — r1 통과 (2026-11-29, v0.9.7, Sonnet 5.5)
+- `TKT-252` `[BE]` 게이트웨이 한 파일을 책임별 클래스로 — 특성 테스트 먼저 — r1 통과 (2026-11-29, v0.9.7, Sonnet 5.5)
+- `TKT-253` `[FE]` Advisor 미션 store 나누기 (1,663 → 535줄 + 5파일) — r1 통과 (2026-11-29, v0.9.7, Sonnet 5.5)
 - `TKT-246` `[FE]` 온라인 채점 결과 카드 — r1 통과 (2026-11-28, v0.9.5, Sonnet 5.5)
 
 - `TKT-245` `[INFRA]` 실습 push 채점 워크플로 — r2 통과 (2026-11-28, v0.9.5, Sonnet 5.5)

@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import VoyageView from './components/VoyageView.vue'
 import WritingStudio from './components/WritingStudio.vue'
 import Pantry from './components/Pantry.vue'
+import Daily5 from './components/Daily5.vue'
 import Ets2Live from './components/Ets2Live.vue'
 import Ets2Dev from './components/Ets2Dev.vue'
 import { SiteLoopSymbol } from './components/tone/index.js'
@@ -283,6 +284,8 @@ async function fetchJson(url, options = {}) {
           <VoyageView v-else-if="page === 'voyage'" @exit="openPage('junction')" />
 
           <Pantry v-else-if="page === 'pantry'" />
+
+          <Daily5 v-else-if="page === 'daily5'" />
 
           <Ets2Live v-else-if="page === 'ets2'" />
 
